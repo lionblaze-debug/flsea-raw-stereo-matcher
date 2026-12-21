@@ -1,0 +1,1240 @@
+{
+  "eval_root": "results\\WITHIN3_BALANCED_20261221\\runs\\RAW_WITHIN3\\within3_balanced_20261221\\eval_test",
+  "arms": [
+    "baseline",
+    "ace02"
+  ],
+  "seeds": [
+    "20261219",
+    "20261220",
+    "20261221"
+  ],
+  "scenes": [
+    "canyon1",
+    "canyon2",
+    "rock_garden2"
+  ],
+  "macro_mean": {
+    "baseline": {
+      "selection_score_clean": {
+        "mean": 0.4265787601052178,
+        "std": 0.008607805971405398,
+        "n_seeds": 3
+      },
+      "dense_score_clean": {
+        "mean": 0.29438560284789245,
+        "std": 0.0019200171344596884,
+        "n_seeds": 3
+      },
+      "scaled_abs_rel": {
+        "mean": 0.6388764030717211,
+        "std": 0.021499407827053174,
+        "n_seeds": 3
+      },
+      "unscaled_abs_rel": {
+        "mean": 0.7334088013367045,
+        "std": 0.026817404993026733,
+        "n_seeds": 3
+      },
+      "prediction_to_gt_scale": {
+        "mean": 1.0854541068543695,
+        "std": 0.003436145481048458,
+        "n_seeds": 3
+      },
+      "scaled_std_ratio": {
+        "mean": 3.106769061146038,
+        "std": 0.06008924678739906,
+        "n_seeds": 3
+      },
+      "scaled_iqr_ratio": {
+        "mean": 1.885589258864406,
+        "std": 0.036474008130625506,
+        "n_seeds": 3
+      },
+      "scaled_p90_p10_ratio": {
+        "mean": 2.5554762660282804,
+        "std": 0.11791012806231126,
+        "n_seeds": 3
+      },
+      "edge_recall": {
+        "mean": 1.028403425911196,
+        "std": 0.028856959567476567,
+        "n_seeds": 3
+      },
+      "texture_leak": {
+        "mean": 1.2846726933930592,
+        "std": 0.007972752943524421,
+        "n_seeds": 3
+      },
+      "visible_smooth_abs_rel": {
+        "mean": 0.15971935812442448,
+        "std": 0.003956077807329965,
+        "n_seeds": 3
+      },
+      "visible_boundary_abs_rel": {
+        "mean": 0.18425201689830475,
+        "std": 0.0022333841028444913,
+        "n_seeds": 3
+      },
+      "occluded_boundary_abs_rel": {
+        "mean": 0.28293291852807,
+        "std": 0.008636166994941977,
+        "n_seeds": 3
+      },
+      "projectable_boundary_abs_rel": {
+        "mean": 0.19603987243421564,
+        "std": 0.0030529996056335436,
+        "n_seeds": 3
+      },
+      "visible_boundary_gradient_auroc": {
+        "mean": 0.5594656562016492,
+        "std": 0.0012876239622548321,
+        "n_seeds": 3
+      },
+      "endpoint_error_median_px": {
+        "mean": 2.144426935248905,
+        "std": 0.00704262762062201,
+        "n_seeds": 3
+      },
+      "endpoint_hit_at_5px": {
+        "mean": 0.9413690122524726,
+        "std": 0.0043580638602689495,
+        "n_seeds": 3
+      },
+      "boundary_endpoint_error_median_px": {
+        "mean": 2.1957085662417946,
+        "std": 0.02326128749021429,
+        "n_seeds": 3
+      },
+      "boundary_endpoint_hit_at_5px": {
+        "mean": 0.9080995669213651,
+        "std": 0.005146676457846949,
+        "n_seeds": 3
+      }
+    },
+    "ace02": {
+      "selection_score_clean": {
+        "mean": 0.42589166921179533,
+        "std": 0.004911265181032595,
+        "n_seeds": 3
+      },
+      "dense_score_clean": {
+        "mean": 0.2983990166681095,
+        "std": 0.0024375134654865743,
+        "n_seeds": 3
+      },
+      "scaled_abs_rel": {
+        "mean": 0.6286716091611025,
+        "std": 0.019508898269404697,
+        "n_seeds": 3
+      },
+      "unscaled_abs_rel": {
+        "mean": 0.7327757317325764,
+        "std": 0.021503764240436336,
+        "n_seeds": 3
+      },
+      "prediction_to_gt_scale": {
+        "mean": 1.094330360514371,
+        "std": 0.0010646558755475757,
+        "n_seeds": 3
+      },
+      "scaled_std_ratio": {
+        "mean": 3.060371975226646,
+        "std": 0.05533289846459351,
+        "n_seeds": 3
+      },
+      "scaled_iqr_ratio": {
+        "mean": 1.8484625112468651,
+        "std": 0.042520793359226323,
+        "n_seeds": 3
+      },
+      "scaled_p90_p10_ratio": {
+        "mean": 2.4866775585694856,
+        "std": 0.12666081169924467,
+        "n_seeds": 3
+      },
+      "edge_recall": {
+        "mean": 0.9637150243894518,
+        "std": 0.016315911872329544,
+        "n_seeds": 3
+      },
+      "texture_leak": {
+        "mean": 1.3093227165564254,
+        "std": 0.016033861192281965,
+        "n_seeds": 3
+      },
+      "visible_smooth_abs_rel": {
+        "mean": 0.16891173817271296,
+        "std": 0.002223733929670955,
+        "n_seeds": 3
+      },
+      "visible_boundary_abs_rel": {
+        "mean": 0.18804976743464272,
+        "std": 0.0024246000098021828,
+        "n_seeds": 3
+      },
+      "occluded_boundary_abs_rel": {
+        "mean": 0.2765365651448564,
+        "std": 0.003400774700250166,
+        "n_seeds": 3
+      },
+      "projectable_boundary_abs_rel": {
+        "mean": 0.1984586370831338,
+        "std": 0.0020705046490147056,
+        "n_seeds": 3
+      },
+      "visible_boundary_gradient_auroc": {
+        "mean": 0.5586030030661332,
+        "std": 0.001892363885014872,
+        "n_seeds": 3
+      },
+      "endpoint_error_median_px": {
+        "mean": 1.9585041205088298,
+        "std": 0.008180767348090713,
+        "n_seeds": 3
+      },
+      "endpoint_hit_at_5px": {
+        "mean": 0.959039779548151,
+        "std": 0.004481530722422119,
+        "n_seeds": 3
+      },
+      "boundary_endpoint_error_median_px": {
+        "mean": 2.0184104442596436,
+        "std": 0.020230180447562057,
+        "n_seeds": 3
+      },
+      "boundary_endpoint_hit_at_5px": {
+        "mean": 0.9335101296634706,
+        "std": 0.006992437202160689,
+        "n_seeds": 3
+      }
+    }
+  },
+  "per_scene_mean": {
+    "baseline": {
+      "canyon1": {
+        "selection_score_clean": {
+          "mean": 0.46243798057934,
+          "std": 0.012845458614853228,
+          "n": 3
+        },
+        "dense_score_clean": {
+          "mean": 0.30321368539586707,
+          "std": 0.0033091400308253296,
+          "n": 3
+        },
+        "scaled_abs_rel": {
+          "mean": 0.725244916199396,
+          "std": 0.027542202312134608,
+          "n": 3
+        },
+        "unscaled_abs_rel": {
+          "mean": 0.8835543968404332,
+          "std": 0.038094013539675904,
+          "n": 3
+        },
+        "prediction_to_gt_scale": {
+          "mean": 1.1339827586586277,
+          "std": 0.006089226173018948,
+          "n": 3
+        },
+        "scaled_std_ratio": {
+          "mean": 1.9247955531197813,
+          "std": 0.05528665484713421,
+          "n": 3
+        },
+        "scaled_iqr_ratio": {
+          "mean": 1.3570562422652042,
+          "std": 0.042914922199065175,
+          "n": 3
+        },
+        "scaled_p90_p10_ratio": {
+          "mean": 1.6415707014635537,
+          "std": 0.10425123193983378,
+          "n": 3
+        },
+        "edge_recall": {
+          "mean": 0.7193738976493478,
+          "std": 0.013244969290542388,
+          "n": 3
+        },
+        "texture_leak": {
+          "mean": 1.7098199504738052,
+          "std": 0.04545975055221504,
+          "n": 3
+        },
+        "visible_smooth_abs_rel": {
+          "mean": 0.1591740440732489,
+          "std": 0.0062873450271375714,
+          "n": 3
+        },
+        "visible_boundary_abs_rel": {
+          "mean": 0.18607771780807525,
+          "std": 0.0031803844973114165,
+          "n": 3
+        },
+        "occluded_boundary_abs_rel": {
+          "mean": 0.3107113738854726,
+          "std": 0.017087719684780206,
+          "n": 3
+        },
+        "projectable_boundary_abs_rel": {
+          "mean": 0.20006424223538488,
+          "std": 0.0045652512626235,
+          "n": 3
+        },
+        "visible_boundary_gradient_auroc": {
+          "mean": 0.5314561296488328,
+          "std": 0.000806925892171685,
+          "n": 3
+        },
+        "endpoint_error_median_px": {
+          "mean": 2.279724677403768,
+          "std": 0.005932947826991969,
+          "n": 3
+        },
+        "endpoint_hit_at_5px": {
+          "mean": 0.9335984424837412,
+          "std": 0.005003825482139601,
+          "n": 3
+        },
+        "boundary_endpoint_error_median_px": {
+          "mean": 2.3492770989735923,
+          "std": 0.013089497369085528,
+          "n": 3
+        },
+        "boundary_endpoint_hit_at_5px": {
+          "mean": 0.8969740634005765,
+          "std": 0.0064035982833685985,
+          "n": 3
+        }
+      },
+      "canyon2": {
+        "selection_score_clean": {
+          "mean": 0.3962847531909175,
+          "std": 0.00814887672307939,
+          "n": 3
+        },
+        "dense_score_clean": {
+          "mean": 0.26733862761330507,
+          "std": 0.003976058556214706,
+          "n": 3
+        },
+        "scaled_abs_rel": {
+          "mean": 0.55156702813175,
+          "std": 0.017200127361908363,
+          "n": 3
+        },
+        "unscaled_abs_rel": {
+          "mean": 0.6872615991367234,
+          "std": 0.023675996230485448,
+          "n": 3
+        },
+        "prediction_to_gt_scale": {
+          "mean": 1.1452175315883426,
+          "std": 0.00495554534757574,
+          "n": 3
+        },
+        "scaled_std_ratio": {
+          "mean": 4.426808819964665,
+          "std": 0.048206954427138494,
+          "n": 3
+        },
+        "scaled_iqr_ratio": {
+          "mean": 2.743424680777871,
+          "std": 0.0812945694340774,
+          "n": 3
+        },
+        "scaled_p90_p10_ratio": {
+          "mean": 3.6753960373532633,
+          "std": 0.11135929084452907,
+          "n": 3
+        },
+        "edge_recall": {
+          "mean": 1.6937526649485033,
+          "std": 0.07802709767338893,
+          "n": 3
+        },
+        "texture_leak": {
+          "mean": 1.0584114091263876,
+          "std": 0.01433575342556344,
+          "n": 3
+        },
+        "visible_smooth_abs_rel": {
+          "mean": 0.1483878728416231,
+          "std": 0.0041165023089217104,
+          "n": 3
+        },
+        "visible_boundary_abs_rel": {
+          "mean": 0.1574162106961012,
+          "std": 0.003692798000886316,
+          "n": 3
+        },
+        "occluded_boundary_abs_rel": {
+          "mean": 0.2880782334253802,
+          "std": 0.006837245103731192,
+          "n": 3
+        },
+        "projectable_boundary_abs_rel": {
+          "mean": 0.17022942275636724,
+          "std": 0.004380440195270781,
+          "n": 3
+        },
+        "visible_boundary_gradient_auroc": {
+          "mean": 0.5603103323311845,
+          "std": 0.001606044873486056,
+          "n": 3
+        },
+        "endpoint_error_median_px": {
+          "mean": 2.0038868387540183,
+          "std": 0.003964571830349055,
+          "n": 3
+        },
+        "endpoint_hit_at_5px": {
+          "mean": 0.9467585942736761,
+          "std": 0.005172091488134153,
+          "n": 3
+        },
+        "boundary_endpoint_error_median_px": {
+          "mean": 2.013923088709513,
+          "std": 0.02335303101751383,
+          "n": 3
+        },
+        "boundary_endpoint_hit_at_5px": {
+          "mean": 0.9352002164502163,
+          "std": 0.0037709306993415474,
+          "n": 3
+        }
+      },
+      "rock_garden2": {
+        "selection_score_clean": {
+          "mean": 0.42101354654539586,
+          "std": 0.005401787891116354,
+          "n": 3
+        },
+        "dense_score_clean": {
+          "mean": 0.3126044955345053,
+          "std": 0.002304482683132076,
+          "n": 3
+        },
+        "scaled_abs_rel": {
+          "mean": 0.6398172648840172,
+          "std": 0.019931686025600463,
+          "n": 3
+        },
+        "unscaled_abs_rel": {
+          "mean": 0.6294104080329569,
+          "std": 0.018899048075751265,
+          "n": 3
+        },
+        "prediction_to_gt_scale": {
+          "mean": 0.9771620303161385,
+          "std": 0.0011451442309593572,
+          "n": 3
+        },
+        "scaled_std_ratio": {
+          "mean": 2.9687028103536677,
+          "std": 0.08308812434326916,
+          "n": 3
+        },
+        "scaled_iqr_ratio": {
+          "mean": 1.5562868535501433,
+          "std": 0.042355788480398573,
+          "n": 3
+        },
+        "scaled_p90_p10_ratio": {
+          "mean": 2.3494620592680238,
+          "std": 0.13884179289022786,
+          "n": 3
+        },
+        "edge_recall": {
+          "mean": 0.6720837151357371,
+          "std": 0.006191716599422467,
+          "n": 3
+        },
+        "texture_leak": {
+          "mean": 1.0857867205789846,
+          "std": 0.010750824988140593,
+          "n": 3
+        },
+        "visible_smooth_abs_rel": {
+          "mean": 0.17159615745840148,
+          "std": 0.0026287498790155774,
+          "n": 3
+        },
+        "visible_boundary_abs_rel": {
+          "mean": 0.20926212219073792,
+          "std": 0.002824342967150403,
+          "n": 3
+        },
+        "occluded_boundary_abs_rel": {
+          "mean": 0.25000914827335713,
+          "std": 0.0026793631147605215,
+          "n": 3
+        },
+        "projectable_boundary_abs_rel": {
+          "mean": 0.21782595231089483,
+          "std": 0.0023451074237323495,
+          "n": 3
+        },
+        "visible_boundary_gradient_auroc": {
+          "mean": 0.5866305066249303,
+          "std": 0.0035210780173966236,
+          "n": 3
+        },
+        "endpoint_error_median_px": {
+          "mean": 2.1496692895889282,
+          "std": 0.011248328522688882,
+          "n": 3
+        },
+        "endpoint_hit_at_5px": {
+          "mean": 0.94375,
+          "std": 0.0031324910215354044,
+          "n": 3
+        },
+        "boundary_endpoint_error_median_px": {
+          "mean": 2.223925511042277,
+          "std": 0.038233458232948346,
+          "n": 3
+        },
+        "boundary_endpoint_hit_at_5px": {
+          "mean": 0.8921244209133025,
+          "std": 0.00992720052945073,
+          "n": 3
+        }
+      }
+    },
+    "ace02": {
+      "canyon1": {
+        "selection_score_clean": {
+          "mean": 0.4526531445914479,
+          "std": 0.006364633884078281,
+          "n": 3
+        },
+        "dense_score_clean": {
+          "mean": 0.2967167362241018,
+          "std": 0.0018985631015168028,
+          "n": 3
+        },
+        "scaled_abs_rel": {
+          "mean": 0.7031028009951115,
+          "std": 0.02473555898077055,
+          "n": 3
+        },
+        "unscaled_abs_rel": {
+          "mean": 0.8738154396414757,
+          "std": 0.028083506324645405,
+          "n": 3
+        },
+        "prediction_to_gt_scale": {
+          "mean": 1.146471698768437,
+          "std": 0.0004193969203529387,
+          "n": 3
+        },
+        "scaled_std_ratio": {
+          "mean": 1.884045548472591,
+          "std": 0.0559963065095935,
+          "n": 3
+        },
+        "scaled_iqr_ratio": {
+          "mean": 1.333405855029163,
+          "std": 0.0342382073340722,
+          "n": 3
+        },
+        "scaled_p90_p10_ratio": {
+          "mean": 1.57733839007712,
+          "std": 0.1083467930034885,
+          "n": 3
+        },
+        "edge_recall": {
+          "mean": 0.6739339606525997,
+          "std": 0.027380224897800513,
+          "n": 3
+        },
+        "texture_leak": {
+          "mean": 1.716986550949514,
+          "std": 0.049561612958538684,
+          "n": 3
+        },
+        "visible_smooth_abs_rel": {
+          "mean": 0.163633655232843,
+          "std": 0.003421822447893322,
+          "n": 3
+        },
+        "visible_boundary_abs_rel": {
+          "mean": 0.1796765357333546,
+          "std": 0.003012122308123057,
+          "n": 3
+        },
+        "occluded_boundary_abs_rel": {
+          "mean": 0.29603878444149384,
+          "std": 0.01244758257736014,
+          "n": 3
+        },
+        "projectable_boundary_abs_rel": {
+          "mean": 0.1933432792623838,
+          "std": 0.0025258636455241976,
+          "n": 3
+        },
+        "visible_boundary_gradient_auroc": {
+          "mean": 0.5318391980370113,
+          "std": 0.006019228747923073,
+          "n": 3
+        },
+        "endpoint_error_median_px": {
+          "mean": 2.129863739013672,
+          "std": 0.015156833691571715,
+          "n": 3
+        },
+        "endpoint_hit_at_5px": {
+          "mean": 0.9498778012509838,
+          "std": 0.0042910625122671705,
+          "n": 3
+        },
+        "boundary_endpoint_error_median_px": {
+          "mean": 2.2151745160420737,
+          "std": 0.03177855174814437,
+          "n": 3
+        },
+        "boundary_endpoint_hit_at_5px": {
+          "mean": 0.9212295869356387,
+          "std": 0.011444526952395657,
+          "n": 3
+        }
+      },
+      "canyon2": {
+        "selection_score_clean": {
+          "mean": 0.394580554771524,
+          "std": 0.004508572849626749,
+          "n": 3
+        },
+        "dense_score_clean": {
+          "mean": 0.2674152768350336,
+          "std": 0.002450586508260919,
+          "n": 3
+        },
+        "scaled_abs_rel": {
+          "mean": 0.5430140372779634,
+          "std": 0.01407093405456476,
+          "n": 3
+        },
+        "unscaled_abs_rel": {
+          "mean": 0.6899215918448237,
+          "std": 0.017055187760306414,
+          "n": 3
+        },
+        "prediction_to_gt_scale": {
+          "mean": 1.1514829638931487,
+          "std": 0.002322966924848074,
+          "n": 3
+        },
+        "scaled_std_ratio": {
+          "mean": 4.381107781070597,
+          "std": 0.04714888586525645,
+          "n": 3
+        },
+        "scaled_iqr_ratio": {
+          "mean": 2.6943357759414064,
+          "std": 0.06901009325047196,
+          "n": 3
+        },
+        "scaled_p90_p10_ratio": {
+          "mean": 3.6152439270725787,
+          "std": 0.11685772407147312,
+          "n": 3
+        },
+        "edge_recall": {
+          "mean": 1.5705875045309465,
+          "std": 0.07199998238005535,
+          "n": 3
+        },
+        "texture_leak": {
+          "mean": 1.072714446650611,
+          "std": 0.010286781130583473,
+          "n": 3
+        },
+        "visible_smooth_abs_rel": {
+          "mean": 0.15335047060830725,
+          "std": 0.0015022101698931299,
+          "n": 3
+        },
+        "visible_boundary_abs_rel": {
+          "mean": 0.15685634290178616,
+          "std": 0.0022950434421354486,
+          "n": 3
+        },
+        "occluded_boundary_abs_rel": {
+          "mean": 0.2828656325650494,
+          "std": 0.00391862170736861,
+          "n": 3
+        },
+        "projectable_boundary_abs_rel": {
+          "mean": 0.16975694592628213,
+          "std": 0.001792715469997391,
+          "n": 3
+        },
+        "visible_boundary_gradient_auroc": {
+          "mean": 0.5577642642670103,
+          "std": 0.0007209531646898742,
+          "n": 3
+        },
+        "endpoint_error_median_px": {
+          "mean": 1.7916741172472637,
+          "std": 0.013434791533707363,
+          "n": 3
+        },
+        "endpoint_hit_at_5px": {
+          "mean": 0.9644498707268027,
+          "std": 0.0040620298024645965,
+          "n": 3
+        },
+        "boundary_endpoint_error_median_px": {
+          "mean": 1.8029900391896565,
+          "std": 0.007574236508402392,
+          "n": 3
+        },
+        "boundary_endpoint_hit_at_5px": {
+          "mean": 0.9598214285714285,
+          "std": 0.0028117707915078787,
+          "n": 3
+        }
+      },
+      "rock_garden2": {
+        "selection_score_clean": {
+          "mean": 0.43044130827241406,
+          "std": 0.006662994403181563,
+          "n": 3
+        },
+        "dense_score_clean": {
+          "mean": 0.331065036945193,
+          "std": 0.008170023092822444,
+          "n": 3
+        },
+        "scaled_abs_rel": {
+          "mean": 0.6398979892102323,
+          "std": 0.020088289497568784,
+          "n": 3
+        },
+        "unscaled_abs_rel": {
+          "mean": 0.6345901637114295,
+          "std": 0.019905413592617632,
+          "n": 3
+        },
+        "prediction_to_gt_scale": {
+          "mean": 0.9850364188815272,
+          "std": 0.003150217993882983,
+          "n": 3
+        },
+        "scaled_std_ratio": {
+          "mean": 2.9159625961367523,
+          "std": 0.07228796241445225,
+          "n": 3
+        },
+        "scaled_iqr_ratio": {
+          "mean": 1.5176459027700258,
+          "std": 0.03594961502078209,
+          "n": 3
+        },
+        "scaled_p90_p10_ratio": {
+          "mean": 2.2674503585587567,
+          "std": 0.15492740434130897,
+          "n": 3
+        },
+        "edge_recall": {
+          "mean": 0.646623607984809,
+          "std": 0.007275997786785369,
+          "n": 3
+        },
+        "texture_leak": {
+          "mean": 1.138267152069151,
+          "std": 0.009858836820355616,
+          "n": 3
+        },
+        "visible_smooth_abs_rel": {
+          "mean": 0.18975108867698864,
+          "std": 0.0057194035545460745,
+          "n": 3
+        },
+        "visible_boundary_abs_rel": {
+          "mean": 0.22761642366878745,
+          "std": 0.008266953187786471,
+          "n": 3
+        },
+        "occluded_boundary_abs_rel": {
+          "mean": 0.2507052784280259,
+          "std": 0.004972938793172107,
+          "n": 3
+        },
+        "projectable_boundary_abs_rel": {
+          "mean": 0.23227568606073543,
+          "std": 0.007479766143570706,
+          "n": 3
+        },
+        "visible_boundary_gradient_auroc": {
+          "mean": 0.586205546894378,
+          "std": 0.0009043764340598136,
+          "n": 3
+        },
+        "endpoint_error_median_px": {
+          "mean": 1.9539745052655537,
+          "std": 0.009140937388865162,
+          "n": 3
+        },
+        "endpoint_hit_at_5px": {
+          "mean": 0.9627916666666666,
+          "std": 0.005414582932538162,
+          "n": 3
+        },
+        "boundary_endpoint_error_median_px": {
+          "mean": 2.0370667775472007,
+          "std": 0.028028086556403462,
+          "n": 3
+        },
+        "boundary_endpoint_hit_at_5px": {
+          "mean": 0.9194793734833443,
+          "std": 0.00688837193734653,
+          "n": 3
+        }
+      }
+    }
+  },
+  "paired": {
+    "selection_score_clean": {
+      "higher_is_better": false,
+      "mean_delta": -0.0006870908934224484,
+      "wins": 4,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.009784835987892074,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.00170419841939351,
+          "wins": 1,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.009427761727018239,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "dense_score_clean": {
+      "higher_is_better": false,
+      "mean_delta": 0.004013413820216971,
+      "wins": 4,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.00649694917176528,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 7.664922172852713e-05,
+          "wins": 1,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.018460541410687665,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "scaled_abs_rel": {
+      "higher_is_better": false,
+      "mean_delta": -0.010204793910618681,
+      "wins": 7,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.02214211520428459,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.008552990853786505,
+          "wins": 3,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 8.072432621504995e-05,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    "unscaled_abs_rel": {
+      "higher_is_better": false,
+      "mean_delta": -0.0006330696041282705,
+      "wins": 4,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.009738957198957602,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 0.002659992708100171,
+          "wins": 1,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.0051797556784726195,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "prediction_to_gt_scale": {
+      "higher_is_better": null,
+      "mean_delta": 0.008876253660001407,
+      "wins": null,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": 0.01248894010980924,
+          "wins": null,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 0.006265432304806214,
+          "wins": null,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.007874388565388765,
+          "wins": null,
+          "n": 3
+        }
+      }
+    },
+    "scaled_std_ratio": {
+      "higher_is_better": null,
+      "mean_delta": -0.046397085919391276,
+      "wins": null,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.04075000464719033,
+          "wins": null,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.045701038894068624,
+          "wins": null,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.05274021421691488,
+          "wins": null,
+          "n": 3
+        }
+      }
+    },
+    "scaled_iqr_ratio": {
+      "higher_is_better": null,
+      "mean_delta": -0.037126747617541006,
+      "wins": null,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.02365038723604081,
+          "wins": null,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.04908890483646496,
+          "wins": null,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.038640950780117235,
+          "wins": null,
+          "n": 3
+        }
+      }
+    },
+    "scaled_p90_p10_ratio": {
+      "higher_is_better": null,
+      "mean_delta": -0.06879870745879511,
+      "wins": null,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.06423231138643366,
+          "wins": null,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.06015211028068471,
+          "wins": null,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.08201170070926696,
+          "wins": null,
+          "n": 3
+        }
+      }
+    },
+    "edge_recall": {
+      "higher_is_better": null,
+      "mean_delta": -0.06468840152174427,
+      "wins": null,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.04543993699674805,
+          "wins": null,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.12316516041755676,
+          "wins": null,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.025460107150927985,
+          "wins": null,
+          "n": 3
+        }
+      }
+    },
+    "texture_leak": {
+      "higher_is_better": false,
+      "mean_delta": 0.024650023163366078,
+      "wins": 0,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": 0.007166600475708644,
+          "wins": 0,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 0.014303037524223313,
+          "wins": 0,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.05248043149016627,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "visible_smooth_abs_rel": {
+      "higher_is_better": false,
+      "mean_delta": 0.009192380048288476,
+      "wins": 1,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": 0.004459611159594108,
+          "wins": 1,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 0.004962597766684164,
+          "wins": 0,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.01815493121858715,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "visible_boundary_abs_rel": {
+      "higher_is_better": false,
+      "mean_delta": 0.0037977505363379536,
+      "wins": 4,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.006401182074720661,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.0005598677943150221,
+          "wins": 1,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.018354301478049544,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "occluded_boundary_abs_rel": {
+      "higher_is_better": false,
+      "mean_delta": -0.006396353383213587,
+      "wins": 6,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.014672589443978793,
+          "wins": 2,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.005212600860330781,
+          "wins": 3,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.0006961301546688133,
+          "wins": 1,
+          "n": 3
+        }
+      }
+    },
+    "projectable_boundary_abs_rel": {
+      "higher_is_better": false,
+      "mean_delta": 0.0024187646489181314,
+      "wins": 4,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.006720962973001103,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.0004724768300851205,
+          "wins": 1,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.014449733749840618,
+          "wins": 0,
+          "n": 3
+        }
+      }
+    },
+    "visible_boundary_gradient_auroc": {
+      "higher_is_better": true,
+      "mean_delta": -0.0008626531355160708,
+      "wins": 3,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": 0.00038306838817843875,
+          "wins": 1,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.002546068064174234,
+          "wins": 0,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.00042495973055241737,
+          "wins": 2,
+          "n": 3
+        }
+      }
+    },
+    "endpoint_error_median_px": {
+      "higher_is_better": false,
+      "mean_delta": -0.185922814740075,
+      "wins": 9,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.14986093839009604,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.21221272150675455,
+          "wins": 3,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.19569478432337442,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    "endpoint_hit_at_5px": {
+      "higher_is_better": true,
+      "mean_delta": 0.017670767295678562,
+      "wins": 9,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": 0.016279358767242475,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 0.017691276453126514,
+          "wins": 3,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.019041666666666696,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    "boundary_endpoint_error_median_px": {
+      "higher_is_better": false,
+      "mean_delta": -0.1772981219821506,
+      "wins": 9,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": -0.13410258293151855,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": -0.21093304951985678,
+          "wins": 3,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": -0.1868587334950765,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    },
+    "boundary_endpoint_hit_at_5px": {
+      "higher_is_better": true,
+      "mean_delta": 0.02541056274210549,
+      "wins": 9,
+      "n_pairs": 9,
+      "per_scene": {
+        "canyon1": {
+          "mean_delta": 0.0242555235350624,
+          "wins": 3,
+          "n": 3
+        },
+        "canyon2": {
+          "mean_delta": 0.024621212121212155,
+          "wins": 3,
+          "n": 3
+        },
+        "rock_garden2": {
+          "mean_delta": 0.027354952570041908,
+          "wins": 3,
+          "n": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+# FLSea Raw Stereo Matcher
+
+Research snapshot of the calibrated raw-stereo line developed on
+FLSea-Stereo. This is a separate repository from the P8
+monocular-temporal geometry line because it uses different inputs,
+network architecture, losses, and protocols.
+
+This is a source and result archive. It does not include FLSea,
+generated manifests, checkpoints, or Slurm logs.
+
+## What This Method Is
+
+The model consumes a synchronized left/right raw RGB pair. Each camera
+is independently undistorted, resized to `360 x 640`, and normalized.
+The network has independent left and right encoders and predicts depth
+through a calibrated inverse-depth cost volume.
+
+Core properties:
+
+- 64 inverse-depth bins from `0.5 m` to `12.0 m`;
+- independent left and right feature encoders;
+- calibrated cross-camera warping using the stereo transform;
+- two cost channels: normalized feature cost and RGB cost;
+- a 3D CNN over the cost volume;
+- soft-argmin inverse-depth output and entropy;
+- bidirectional L/R predictions for cycle visibility;
+- from-scratch training with no external pretraining.
+
+The model is a stereo-pair model. It has no PoseNet and does not consume
+temporal source frames. `source_frames` in a manifest do not enter the
+network.
+
+## Training Signals
+
+`scripts/train_raw_separate_stereo_matcher.py` combines:
+
+- geometrically filtered SIFT anchors;
+- anchor depth and anchor cross-entropy losses;
+- left/right photometric and soft-census supervision;
+- bidirectional cycle visibility;
+- smoothness regularization;
+- contrastive cost-volume supervision.
+
+The balanced within-scene experiment uses a two-stage recipe:
+
+1. train a shared stage1 checkpoint for 400 steps;
+2. continue for 200 steps under a selected loss arm.
+
+The main arms are `baseline` and `ace02`. Exact archived settings are
+in `configs/within3_balanced.json` and the `scripts/*within3*` entry
+points.
+
+## Repository Layout
+
+```text
+arc_depth/                 raw stereo, calibrated cost volume, shared utilities
+scripts/                   training, evaluation, visibility, and cross-line audits
+configs/within3_balanced.json
+configs/paths.env.example
+docs/                      method, failures, results, and framework audits
+results/                   compact final JSON summaries
+data/                      expected external data and manifest layout
+```
+
+## Main Results
+
+Balanced within-scene temporal protocol, final valid test manifests,
+macro over three scenes and three seeds:
+
+| Metric | `baseline` | `ace02` |
+| --- | ---: | ---: |
+| `dense_score_clean` | **0.29358** | 0.29741 |
+| `visible_smooth_abs_rel` | **0.15807** | 0.16704 |
+| `visible_boundary_abs_rel` | **0.18335** | 0.18703 |
+| `occluded_boundary_abs_rel` | 0.28241 | **0.27610** |
+| `endpoint_error_median_px` | 2.14984 | **1.96412** |
+| `boundary_endpoint_error_median_px` | 2.20714 | **2.03386** |
+
+The robust `ace02` gain is endpoint geometry, not dense boundary
+sharpness. Intermediate dense/endpoint arms and stronger visibility
+weighting did not pass the pre-registered Pareto gates.
+
+In the frozen cross-line audit, the raw matcher's SIFT endpoint median
+was `1.987 px` versus P8's `4.553 px`, while P8 was much stronger on
+dense depth. Direct dense or endpoint fusion degraded the better model.
+
+## Scope And Limitations
+
+- The method does not solve dense boundary smoothing/compression.
+- Stronger cycle-visibility weighting degraded dense metrics.
+- Output-space fusion with P8 failed for both dense and endpoint
+  metrics.
+- The current main checkpoints use a within-scene temporal split, not
+  scene-isolated leave-one-scene-out training.
+- The repository preserves identified framework issues in the audit
+  reports; read `docs/FRAMEWORK_INTERNAL_AUDIT_20261221.md` before
+  interpreting comparisons.
+
+## Start Here
+
+- Method: `docs/METHOD.md`
+- Reproduction: `docs/REPRODUCIBILITY.md`
+- Negative results: `docs/EXPERIMENTS_AND_FAILURES.md`
+- Balanced results: `docs/WITHIN3_BALANCED_20261221.md`
+- Cross-line audit:
+  `docs/CROSSLINE_COMPLEMENTARITY_20261221.md`
+

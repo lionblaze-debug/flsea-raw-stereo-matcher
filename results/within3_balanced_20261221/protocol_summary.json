@@ -1,0 +1,102 @@
+{
+  "protocol": "scene_stratified_temporal_blocks_with_guard",
+  "included_scenes": [
+    "canyon1",
+    "canyon2",
+    "rock_garden2"
+  ],
+  "excluded_scenes": [
+    "rock_garden1"
+  ],
+  "train_fraction": 0.7,
+  "val_fraction": 0.15,
+  "test_fraction": 0.15000000000000005,
+  "guard_entries": 6,
+  "train_strides": [
+    1,
+    2,
+    3
+  ],
+  "eval_strides": [
+    1
+  ],
+  "per_scene": {
+    "canyon1": {
+      "frames": 3803,
+      "train_frames": 2659,
+      "val_frames": 564,
+      "test_frames": 568,
+      "train_range": [
+        6,
+        15954
+      ],
+      "val_range": [
+        15996,
+        19374
+      ],
+      "test_range": [
+        19416,
+        22818
+      ]
+    },
+    "canyon2": {
+      "frames": 2362,
+      "train_frames": 1650,
+      "val_frames": 348,
+      "test_frames": 352,
+      "train_range": [
+        6,
+        9900
+      ],
+      "val_range": [
+        9942,
+        12024
+      ],
+      "test_range": [
+        12066,
+        14172
+      ]
+    },
+    "rock_garden2": {
+      "frames": 305,
+      "train_frames": 210,
+      "val_frames": 40,
+      "test_frames": 43,
+      "train_range": [
+        6,
+        1260
+      ],
+      "val_range": [
+        1302,
+        1536
+      ],
+      "test_range": [
+        1578,
+        1830
+      ]
+    }
+  },
+  "splits": {
+    "train": {
+      "frames": 4519,
+      "triplets": 13521,
+      "eval_frames": 0
+    },
+    "val": {
+      "frames": 952,
+      "triplets": 946,
+      "eval_frames": 952
+    },
+    "test": {
+      "frames": 963,
+      "triplets": 957,
+      "eval_frames": 963
+    }
+  },
+  "overlap_checks": {
+    "scene_coverage_ok": true,
+    "split_frame_overlap_ok": true,
+    "triplet_leakage_ok": true,
+    "eval_manifest_leakage_ok": true
+  }
+}

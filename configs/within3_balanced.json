@@ -1,0 +1,113 @@
+{
+  "protocol": {
+    "name": "scene-balanced within-scene temporal",
+    "scenes": [
+      "canyon1",
+      "canyon2",
+      "rock_garden2"
+    ],
+    "excluded_scene": "rock_garden1",
+    "train_target_budget": 256,
+    "val_target_budget": 32,
+    "balanced_train_sampling": true,
+    "balanced_val_sampling": true,
+    "train_split_files": {
+      "train_targets": 256,
+      "prepared_after_sift": {
+        "canyon1": 73,
+        "canyon2": 85,
+        "rock_garden2": 85
+      }
+    },
+    "eval_manifests": {
+      "val": "val_eval_valid.jsonl",
+      "test": "test_eval_valid.jsonl"
+    }
+  },
+  "common": {
+    "height": 360,
+    "width": 640,
+    "max_points": 256,
+    "batch_size": 2,
+    "input_mode": "rgb",
+    "num_depth_bins": 64,
+    "min_depth": 0.5,
+    "max_depth": 12.0,
+    "shared_encoder": false,
+    "anchor_log_depth_ratio": 0.5,
+    "lr_consistency_weight": 0.05,
+    "smooth_weight": 0.005,
+    "contrastive_temperature": 0.1,
+    "dense_visibility_floor": 0.2,
+    "occlusion_temperature": 0.25,
+    "boundary_anchor_weight": 2.0,
+    "boundary_neighbor_radius": 48.0,
+    "boundary_depth_ratio": 1.25
+  },
+  "stage1": {
+    "max_steps": 400,
+    "epochs": 20,
+    "lr": 0.0005,
+    "eval_every": 100,
+    "anchor_weight": 1.0,
+    "anchor_ce_ratio": 1.0,
+    "photo_weight": 0.1,
+    "census_weight": 0.05,
+    "contrastive_weight": 0.05
+  },
+  "continuation": {
+    "max_steps": 200,
+    "epochs": 20,
+    "lr": 0.0001,
+    "eval_every": 100,
+    "arms": {
+      "baseline": {
+        "anchor_weight": 1.0,
+        "anchor_ce_ratio": 1.0,
+        "photo_weight": 0.1,
+        "census_weight": 0.05,
+        "contrastive_weight": 0.05
+      },
+      "ce1_photo": {
+        "anchor_weight": 0.1,
+        "anchor_ce_ratio": 1.0,
+        "photo_weight": 1.0,
+        "census_weight": 0.5,
+        "contrastive_weight": 0.01
+      },
+      "mid": {
+        "anchor_weight": 0.3,
+        "anchor_ce_ratio": 0.45,
+        "photo_weight": 0.3,
+        "census_weight": 0.15,
+        "contrastive_weight": 0.02
+      },
+      "ace02": {
+        "anchor_weight": 0.1,
+        "anchor_ce_ratio": 0.2,
+        "photo_weight": 1.0,
+        "census_weight": 0.5,
+        "contrastive_weight": 0.01
+      },
+      "vis_mild": {
+        "anchor_weight": 0.1,
+        "anchor_ce_ratio": 0.2,
+        "photo_weight": 1.0,
+        "census_weight": 0.5,
+        "contrastive_weight": 0.01,
+        "dense_visibility_floor": 0.1,
+        "occlusion_temperature": 0.2
+      },
+      "vis_sharp": {
+        "anchor_weight": 0.1,
+        "anchor_ce_ratio": 0.2,
+        "photo_weight": 1.0,
+        "census_weight": 0.5,
+        "contrastive_weight": 0.01,
+        "dense_visibility_floor": 0.05,
+        "occlusion_temperature": 0.1
+      }
+    }
+  }
+}
+
