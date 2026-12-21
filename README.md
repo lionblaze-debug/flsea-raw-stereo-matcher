@@ -1,5 +1,11 @@
 # FLSea Raw Stereo Matcher
 
+![Calibrated raw stereo prediction example](assets/cover.png)
+
+*Representative `ace02` prediction on `canyon2`, frame 13782:
+Scaled AbsRel 0.353 and SIFT endpoint median 1.92 px. Panels show raw
+left/right RGB, GT depth, prediction, and relative error.*
+
 Research snapshot of the calibrated raw-stereo line developed on
 FLSea-Stereo. This is a separate repository from the P8
 monocular-temporal geometry line because it uses different inputs,
@@ -57,6 +63,7 @@ arc_depth/                 raw stereo, calibrated cost volume, shared utilities
 scripts/                   training, evaluation, visibility, and cross-line audits
 configs/within3_balanced.json
 configs/paths.env.example
+assets/                    cover image and representative example gallery
 docs/                      method, failures, results, and framework audits
 results/                   compact final JSON summaries
 data/                      expected external data and manifest layout
@@ -83,6 +90,14 @@ weighting did not pass the pre-registered Pareto gates.
 In the frozen cross-line audit, the raw matcher's SIFT endpoint median
 was `1.987 px` versus P8's `4.553 px`, while P8 was much stronger on
 dense depth. Direct dense or endpoint fusion degraded the better model.
+
+## Example Predictions
+
+The cover image is one of six representative examples in
+`assets/examples/`. Each figure contains raw left/right RGB, GT depth,
+prediction, relative error, dense scaled AbsRel, and SIFT endpoint
+metrics. The complete candidate set and exact values are recorded in
+`assets/examples/metadata.json`.
 
 ## Scope And Limitations
 
