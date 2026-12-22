@@ -27,23 +27,23 @@ the endpoint-median specialist.
 
 ## Clean Cross-Scene LOSO3 Screen
 
-Three held-out scenes, one seed:
+Three held-out scenes, two seeds, six held-out fold-seed pairs:
 
 ```text
-baseline_long dense_score_clean:         0.28737
-temporal_w050 dense_score_clean:         0.28003
+baseline_long dense_score_clean:         0.28548
+temporal_w050 dense_score_clean:         0.27984
 
-baseline_long visible boundary AbsRel:   0.17985
-temporal_w050 visible boundary AbsRel:   0.17306
+baseline_long visible boundary AbsRel:   0.17797
+temporal_w050 visible boundary AbsRel:   0.17289
 
-baseline_long occluded boundary AbsRel:  0.30755
-temporal_w050 occluded boundary AbsRel:  0.29904
+baseline_long occluded boundary AbsRel:  0.30561
+temporal_w050 occluded boundary AbsRel:  0.29892
 
-baseline_long endpoint hit@5:            0.94098
-temporal_w050 endpoint hit@5:            0.94556
+baseline_long endpoint hit@5:            0.94559
+temporal_w050 endpoint hit@5:            0.95024
 ```
 
-The dense and primary boundary gains hold on 3/3 held-out scenes.
+The dense and primary boundary gains hold on 6/6 held-out pairs.
 
 ## Frozen Cross-Line Audit
 

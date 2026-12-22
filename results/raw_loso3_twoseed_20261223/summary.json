@@ -1,0 +1,97 @@
+{
+  "protocol": "clean_loso3",
+  "excluded_scenes": [
+    "rock_garden1"
+  ],
+  "seeds": [
+    20261219,
+    20261220
+  ],
+  "candidate_arm": "temporal_w050",
+  "baseline_arm": "baseline_long",
+  "fold_scenes": {
+    "fold0": "rock_garden2",
+    "fold1": "canyon2",
+    "fold2": "canyon1"
+  },
+  "gate": {
+    "pass": true,
+    "fold_seed_pairs": 6,
+    "dense_score_clean_pairs_improved": 6,
+    "visible_boundary_abs_rel_pairs_improved": 6,
+    "occluded_boundary_abs_rel_pairs_improved": 6,
+    "endpoint_hit_at_5px_pairs_improved": 6
+  },
+  "macro": {
+    "selection_score_clean": {
+      "baseline": 0.43169,
+      "temporal_w050": 0.42243,
+      "delta": -0.00926
+    },
+    "dense_score_clean": {
+      "baseline": 0.28548,
+      "temporal_w050": 0.27984,
+      "delta": -0.00564
+    },
+    "scaled_abs_rel": {
+      "baseline": 0.66049,
+      "temporal_w050": 0.64409,
+      "delta": -0.01640
+    },
+    "visible_smooth_abs_rel": {
+      "baseline": 0.15267,
+      "temporal_w050": 0.14601,
+      "delta": -0.00666
+    },
+    "visible_boundary_abs_rel": {
+      "baseline": 0.17797,
+      "temporal_w050": 0.17289,
+      "delta": -0.00509
+    },
+    "occluded_boundary_abs_rel": {
+      "baseline": 0.30561,
+      "temporal_w050": 0.29892,
+      "delta": -0.00669
+    },
+    "projectable_boundary_abs_rel": {
+      "baseline": 0.20611,
+      "temporal_w050": 0.20055,
+      "delta": -0.00556
+    },
+    "visible_boundary_gradient_auroc": {
+      "baseline": 0.56998,
+      "temporal_w050": 0.57218,
+      "delta": 0.00220
+    },
+    "texture_leak": {
+      "baseline": 1.37171,
+      "temporal_w050": 1.36458,
+      "delta": -0.00713
+    },
+    "scaled_std_ratio": {
+      "baseline": 1.82517,
+      "temporal_w050": 1.80364,
+      "delta": -0.02153
+    },
+    "endpoint_error_median_px": {
+      "baseline": 2.09409,
+      "temporal_w050": 2.09836,
+      "delta": 0.00428
+    },
+    "endpoint_hit_at_5px": {
+      "baseline": 0.94559,
+      "temporal_w050": 0.95024,
+      "delta": 0.00465
+    },
+    "boundary_endpoint_error_median_px": {
+      "baseline": 2.10699,
+      "temporal_w050": 2.10759,
+      "delta": 0.00060
+    },
+    "boundary_endpoint_hit_at_5px": {
+      "baseline": 0.92314,
+      "temporal_w050": 0.92916,
+      "delta": 0.00602
+    }
+  }
+}

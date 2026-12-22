@@ -59,23 +59,22 @@ Mechanism controls show:
 The promoted method is `baseline_long_temporal_w050`; its mechanism is
 best described as spatially coherent track-depth supervision.
 
-## 4. Cross-Scene LOSO3 Passes All Three Folds
+## 4. Two-Seed Cross-Scene LOSO3 Passes All Six Pairs
 
-On the clean three-fold LOSO3 protocol, `temporal_w050` improves over
-`baseline_long` on all three held-out scenes:
+On the clean three-fold LOSO3 protocol with two seeds,
+`temporal_w050` improves over `baseline_long`:
 
 ```text
-dense_score_clean:       0.28737 -> 0.28003
-scaled_abs_rel:          0.65964 -> 0.64156
-visible boundary AbsRel: 0.17985 -> 0.17306
-occluded boundary AbsRel:0.30755 -> 0.29904
-endpoint hit@5:          0.94098 -> 0.94556
+dense_score_clean:       0.28548 -> 0.27984
+scaled_abs_rel:          0.66049 -> 0.64409
+visible boundary AbsRel: 0.17797 -> 0.17289
+occluded boundary AbsRel:0.30561 -> 0.29892
+endpoint hit@5:          0.94559 -> 0.95024
 ```
 
-The dense and primary boundary gains are positive on 3/3 folds.
-Endpoint median changes by a small `+0.00844 px`. This is a
-three-fold, single-seed cross-scene screen; additional seeds remain
-optional for final robustness.
+The dense and primary boundary gains are positive on 6/6 held-out
+fold-seed pairs. Endpoint median changes by a small `+0.00428 px`.
+This is sufficient as the scene-isolated generalization evidence.
 
 ## 5. `ace00` Endpoint Specialist
 

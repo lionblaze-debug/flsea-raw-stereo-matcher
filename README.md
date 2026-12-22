@@ -129,23 +129,22 @@ exact same-frame temporal correspondence is not required.
 
 ### Cross-Scene LOSO3 Result
 
-On the clean three-fold LOSO3 protocol, with held-out scenes
-`rock_garden2`, `canyon2`, and `canyon1`, `temporal_w050` beats
-`baseline_long` on all three folds:
+On the clean three-fold LOSO3 protocol with two seeds, yielding six
+held-out fold-seed pairs over `rock_garden2`, `canyon2`, and `canyon1`,
+`temporal_w050` beats `baseline_long`:
 
 ```text
-dense_score_clean:       0.28737 -> 0.28003
-scaled AbsRel:           0.65964 -> 0.64156
-visible boundary AbsRel: 0.17985 -> 0.17306
-occluded boundary AbsRel:0.30755 -> 0.29904
-endpoint hit@5:          0.94098 -> 0.94556
+dense_score_clean:       0.28548 -> 0.27984
+scaled AbsRel:           0.66049 -> 0.64409
+visible boundary AbsRel: 0.17797 -> 0.17289
+occluded boundary AbsRel:0.30561 -> 0.29892
+endpoint hit@5:          0.94559 -> 0.95024
 ```
 
-The dense and primary boundary gains are positive on 3/3 folds.
-Endpoint hit@5 improves on 3/3 folds, while endpoint median changes
-by a small `+0.00844 px`. This is a complete three-fold, single-seed
-scene-isolated screen. See
-`docs/RAW_LOSO3_THREEFOLD_20261222.md`.
+Dense, visible-boundary, occluded-boundary, projectable-boundary, and
+endpoint hit@5 gains are positive on 6/6 held-out pairs. Endpoint
+median changes by a small `+0.00428 px`. See
+`docs/RAW_LOSO3_TWOSEED_20261223.md`.
 
 ### Clean `ace00` Re-Screen
 
@@ -200,8 +199,8 @@ metrics. The complete candidate set and exact values are recorded in
 - Output-space fusion with P8 failed for both dense and endpoint
   metrics.
 - The three-seed main robustness table uses a within-scene temporal
-  split. The scene-isolated LOSO3 table currently uses one seed and
-  should be treated as a cross-scene screen until it is expanded.
+  split. The scene-isolated LOSO3 table uses two seeds across all
+  three folds.
 - The repository preserves identified framework issues in the audit
   reports; read `docs/FRAMEWORK_INTERNAL_AUDIT_20261221.md` before
   interpreting comparisons.

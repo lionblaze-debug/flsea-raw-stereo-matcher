@@ -1,5 +1,8 @@
 # Raw Stereo LOSO3 Three-Fold Result - 2026-12-22
 
+Single-seed screen superseded by the final two-seed result in
+`RAW_LOSO3_TWOSEED_20261223.md`.
+
 ## Protocol
 
 - Clean three-scene LOSO3 protocol; `rock_garden1` is excluded.
