@@ -74,18 +74,19 @@ data/                      expected external data and manifest layout
 Balanced within-scene temporal protocol, final valid test manifests,
 macro over three scenes and three seeds:
 
-| Metric | `baseline` | `ace02` |
-| --- | ---: | ---: |
-| `dense_score_clean` | **0.29358** | 0.29741 |
-| `visible_smooth_abs_rel` | **0.15807** | 0.16704 |
-| `visible_boundary_abs_rel` | **0.18335** | 0.18703 |
-| `occluded_boundary_abs_rel` | 0.28241 | **0.27610** |
-| `endpoint_error_median_px` | 2.14984 | **1.96412** |
-| `boundary_endpoint_error_median_px` | 2.20714 | **2.03386** |
+| Metric | original `baseline` | `ace02` | final `temporal_w050` |
+| --- | ---: | ---: | ---: |
+| `dense_score_clean` | 0.29358 | 0.29741 | **0.28412** |
+| `visible_smooth_abs_rel` | 0.15807 | 0.16704 | **0.14720** |
+| `visible_boundary_abs_rel` | 0.18335 | 0.18703 | **0.17486** |
+| `occluded_boundary_abs_rel` | 0.28241 | 0.27610 | **0.26605** |
+| `endpoint_error_median_px` | 2.14984 | **1.96412** | 2.14428 |
+| `boundary_endpoint_error_median_px` | 2.20714 | **2.03386** | 2.18119 |
 
-The robust `ace02` gain is endpoint geometry, not dense boundary
-sharpness. Intermediate dense/endpoint arms and stronger visibility
-weighting did not pass the pre-registered Pareto gates.
+The final pair-only dense method is `temporal_w050`. `ace02` remains
+the endpoint-median specialist. Intermediate dense/endpoint arms and
+stronger visibility weighting did not pass the pre-registered Pareto
+gates.
 
 ### Longer-Budget Dense Reference
 
@@ -104,23 +105,27 @@ endpoint hit@5:          0.94108 -> 0.95231
 remains the endpoint/occlusion specialist. See
 `docs/RAW_WITHIN3_LONG_BUDGET_20261222.md`.
 
-### Temporal-Track Training Supervision
+### Training-Only Track-Depth Supervision
 
 The training loop can borrow the P8 temporal-track cache as a
 scale-free supervised loss. The inference network remains pair-only and
-unchanged. Across three seeds and scenes, this further improves:
+unchanged. The final promoted recipe uses `temporal_track_weight=0.50`
+and improves over `baseline_long` across three seeds and scenes:
 
 ```text
-dense_score_clean:       0.28926 -> 0.28677
-visible boundary AbsRel: 0.17913 -> 0.17688
-occluded boundary AbsRel: 0.27119 -> 0.26854
-endpoint hit@5:          0.95231 -> 0.95485
+dense_score_clean:       0.28926 -> 0.28412
+scaled AbsRel:           0.62211 -> 0.61028
+visible boundary AbsRel: 0.17913 -> 0.17486
+occluded boundary AbsRel:0.27119 -> 0.26605
+endpoint hit@5:          0.95231 -> 0.95838
 ```
 
 All three scenes improve on dense, visible-boundary, and
-occluded-boundary metrics. `baseline_long_temporal` is the new
-pair-only dense method. See
-`docs/RAW_WITHIN3_TEMPORAL_TRACK_20261222.md`.
+occluded-boundary metrics. Wrong-frame and spatial-shuffle controls
+show that spatially coherent track-depth structure is the key source;
+exact same-frame temporal correspondence is not required.
+`baseline_long_temporal_w050` is the final pair-only dense method. See
+`docs/TEMPORAL_MECHANISM_CONTROLS_20261222.md`.
 
 ### Clean `ace00` Re-Screen
 

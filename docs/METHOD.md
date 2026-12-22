@@ -65,11 +65,12 @@ The dense objectives include:
 - contrastive cost-volume supervision;
 - bidirectional cycle visibility weighting.
 
-For the promoted `baseline_long_temporal` recipe, the training loop can
-also read the P8 temporal-track cache. It samples predicted left depth
+For the promoted `baseline_long_temporal_w050` recipe, the training
+loop reads the P8 temporal-track cache. It samples predicted left depth
 at cached track points and applies a weighted, frame-centered log-depth
-smooth-L1 loss. The temporal-track weight is ramped from zero, and the
-inference graph remains the original pair-only stereo network.
+smooth-L1 loss with weight `0.50` after a 100-step warmup and 200-step
+ramp. The inference graph remains the original pair-only stereo
+network.
 
 Dense cycle visibility uses both prediction directions and a calibrated
 reprojection check. The archived soft visibility parameters are
@@ -91,6 +92,9 @@ The nominal train budget is `256` targets, allocated equally across
 scenes before SIFT filtering. The stage1 run can therefore lose frames
 whose matches are too few. This limitation is documented in the
 framework re-audit.
+
+The final temporal-track arm uses 1000 continuation steps instead of
+the original 200-step schedule.
 
 Stage1 training runs for 400 steps. Each arm then continues from the
 same stage1 checkpoint for 200 steps at a lower learning rate. The

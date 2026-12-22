@@ -30,24 +30,34 @@ endpoint hit@5:          0.94108 -> 0.95231
 real confound in the earlier stereo-vs-P8 dense comparison, although
 longer training alone still does not reach P8 dense boundary accuracy.
 
-## 3. Temporal-Track Training Supervision Succeeds
+## 3. Training-Only Track-Depth Supervision Succeeds
 
 The raw matcher can borrow P8 temporal-track depth as a training-only
 scale-free loss while keeping pair-only inference unchanged. Across
 three seeds and scenes:
 
 ```text
-dense_score_clean:       0.28926 -> 0.28677
-scaled_abs_rel:          0.62211 -> 0.61354
-visible boundary AbsRel: 0.17913 -> 0.17688
-occluded boundary AbsRel: 0.27119 -> 0.26854
-endpoint median:         2.14050 -> 2.13817 px
-endpoint hit@5:          0.95231 -> 0.95485
+dense_score_clean:       0.28926 -> 0.28412
+scaled_abs_rel:          0.62211 -> 0.61028
+visible boundary AbsRel: 0.17913 -> 0.17486
+occluded boundary AbsRel: 0.27119 -> 0.26605
+endpoint hit@5:          0.95231 -> 0.95838
 ```
 
 All three scenes improve on dense score, visible boundary, and
-occluded boundary. The promoted method is
-`baseline_long_temporal`.
+occluded boundary. The final weight is `0.50`.
+
+Mechanism controls show:
+
+- real tracks beat spatial-shuffled tracks, so spatially coherent
+  depth structure matters;
+- wrong-frame tracks retain most of the dense gain, so exact same-frame
+  temporal correspondence is not required;
+- wrong-frame hurts texture leak and endpoint slightly relative to real
+  tracks.
+
+The promoted method is `baseline_long_temporal_w050`; its mechanism is
+best described as spatially coherent track-depth supervision.
 
 ## 4. `ace00` Endpoint Specialist
 
