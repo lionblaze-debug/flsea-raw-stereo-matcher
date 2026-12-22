@@ -109,6 +109,13 @@ In the frozen cross-line audit, the raw matcher's SIFT endpoint median
 was `1.987 px` versus P8's `4.553 px`, while P8 was much stronger on
 dense depth. Direct dense or endpoint fusion degraded the better model.
 
+The dense-gap diagnosis is documented in
+`docs/BINOCULAR_DENSE_GAP_DIAGNOSIS_20261222.md`. The current raw
+matcher is a 0.16M-parameter pair-only model trained for 600 steps,
+whereas P8 is a 26.19M-parameter temporal system with sparse stereo
+supervision. Existing cost-volume audits also show that directional
+boundary evidence is already lost upstream before output aggregation.
+
 ## Example Predictions
 
 The cover image is one of six representative examples in
