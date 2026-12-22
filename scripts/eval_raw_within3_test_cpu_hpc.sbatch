@@ -21,6 +21,7 @@ SEED="${2:?seed required}"
 TAG="${3:-within3_20261221}"
 MANIFEST_NAME="${4:-test_eval.jsonl}"
 SUBDIR="${5:-eval_test}"
+DEVICE="${DEVICE:-cpu}"
 PROTOCOL="$ARC_DEPTH_ROOT/manifests_protocols/within3_temporal"
 RUN_DIR="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/${TAG}/${ARM}/seed${SEED}"
 CKPT="$RUN_DIR/best.pt"
@@ -51,5 +52,5 @@ for SCENE in canyon1 canyon2 rock_garden2; do
     --batch-size 2 \
     --input-mode rgb \
     --eval-only \
-    --device cpu
+    --device "$DEVICE"
 done

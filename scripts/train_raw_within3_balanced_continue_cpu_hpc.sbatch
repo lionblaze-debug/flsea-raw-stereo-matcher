@@ -16,9 +16,10 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 cd "$ARC_DEPTH_ROOT"
 
-ARM="${1:?arm required: baseline, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
+ARM="${1:?arm required: baseline, baseline_long, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
 SEED="${2:?seed required}"
 TAG="${TAG:-within3_balanced_20261221}"
+DEVICE="${DEVICE:-cpu}"
 PROTOCOL="$ARC_DEPTH_ROOT/manifests_protocols/within3_temporal"
 STAGE1="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/${TAG}/stage1/seed${SEED}"
 INIT="$STAGE1/best.pt"
@@ -35,6 +36,13 @@ OCCLUSION_TEMPERATURE=0.25
 
 case "$ARM" in
   baseline)
+    ANCHOR_WEIGHT=1.0
+    ANCHOR_CE_RATIO=1.0
+    PHOTO_WEIGHT=0.10
+    CENSUS_WEIGHT=0.05
+    CONTRASTIVE_WEIGHT=0.05
+    ;;
+  baseline_long)
     ANCHOR_WEIGHT=1.0
     ANCHOR_CE_RATIO=1.0
     PHOTO_WEIGHT=0.10
@@ -134,4 +142,4 @@ python -u scripts/train_raw_separate_stereo_matcher.py \
   --boundary-neighbor-radius 48.0 \
   --boundary-depth-ratio 1.25 \
   --seed "$SEED" \
-  --device cpu
+  --device "$DEVICE"

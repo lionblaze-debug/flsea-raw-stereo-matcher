@@ -87,6 +87,23 @@ The robust `ace02` gain is endpoint geometry, not dense boundary
 sharpness. Intermediate dense/endpoint arms and stronger visibility
 weighting did not pass the pre-registered Pareto gates.
 
+### Longer-Budget Dense Reference
+
+The original 200-step continuation was under-trained. Extending the
+same baseline loss to 1000 continuation steps across all three seeds
+and scenes improves:
+
+```text
+dense_score_clean:       0.29358 -> 0.28926
+visible boundary AbsRel: 0.18335 -> 0.17913
+occluded boundary AbsRel: 0.28241 -> 0.27119
+endpoint hit@5:          0.94108 -> 0.95231
+```
+
+`baseline_long` is now the dense raw-stereo reference, while `ace02`
+remains the endpoint/occlusion specialist. See
+`docs/RAW_WITHIN3_LONG_BUDGET_20261222.md`.
+
 ### Clean `ace00` Re-Screen
 
 The hard-bin anchor-CE-off arm (`ace00`) was re-tested on the clean

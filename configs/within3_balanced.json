@@ -68,6 +68,15 @@
         "census_weight": 0.05,
         "contrastive_weight": 0.05
       },
+      "baseline_long": {
+        "anchor_weight": 1.0,
+        "anchor_ce_ratio": 1.0,
+        "photo_weight": 0.1,
+        "census_weight": 0.05,
+        "contrastive_weight": 0.05,
+        "max_steps_override": 1000,
+        "eval_every_override": 100
+      },
       "ce1_photo": {
         "anchor_weight": 0.1,
         "anchor_ce_ratio": 1.0,
