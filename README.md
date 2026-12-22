@@ -87,6 +87,24 @@ The robust `ace02` gain is endpoint geometry, not dense boundary
 sharpness. Intermediate dense/endpoint arms and stronger visibility
 weighting did not pass the pre-registered Pareto gates.
 
+### Clean `ace00` Re-Screen
+
+The hard-bin anchor-CE-off arm (`ace00`) was re-tested on the clean
+balanced within-scene protocol. It is the strongest median-endpoint
+arm:
+
+```text
+ace00 endpoint median: 1.73462 px
+ace02 endpoint median: 1.96412 px
+baseline endpoint median: 2.14984 px
+```
+
+It wins the endpoint median in 9/9 scene-seed pairs against both
+reference arms, but worsens dense score, smooth/visible boundary
+error, and texture leak. It remains an endpoint specialist, not a
+dense boundary method. See
+`docs/ACE00_CLEAN_BALANCED_20261222.md`.
+
 In the frozen cross-line audit, the raw matcher's SIFT endpoint median
 was `1.987 px` versus P8's `4.553 px`, while P8 was much stronger on
 dense depth. Direct dense or endpoint fusion degraded the better model.

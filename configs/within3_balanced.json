@@ -89,6 +89,13 @@
         "census_weight": 0.5,
         "contrastive_weight": 0.01
       },
+      "ace00": {
+        "anchor_weight": 0.1,
+        "anchor_ce_ratio": 0.0,
+        "photo_weight": 1.0,
+        "census_weight": 0.5,
+        "contrastive_weight": 0.01
+      },
       "vis_mild": {
         "anchor_weight": 0.1,
         "anchor_ce_ratio": 0.2,

@@ -16,7 +16,7 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 cd "$ARC_DEPTH_ROOT"
 
-ARM="${1:?arm required: baseline, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
+ARM="${1:?arm required: baseline, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
 SEED="${2:?seed required}"
 TAG="${TAG:-within3_balanced_20261221}"
 PROTOCOL="$ARC_DEPTH_ROOT/manifests_protocols/within3_temporal"
@@ -44,6 +44,13 @@ case "$ARM" in
   ace02)
     ANCHOR_WEIGHT=0.1
     ANCHOR_CE_RATIO=0.2
+    PHOTO_WEIGHT=1.0
+    CENSUS_WEIGHT=0.5
+    CONTRASTIVE_WEIGHT=0.01
+    ;;
+  ace00)
+    ANCHOR_WEIGHT=0.1
+    ANCHOR_CE_RATIO=0.0
     PHOTO_WEIGHT=1.0
     CENSUS_WEIGHT=0.5
     CONTRASTIVE_WEIGHT=0.01
