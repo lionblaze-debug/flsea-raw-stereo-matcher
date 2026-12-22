@@ -49,7 +49,30 @@ alone on all measured dense regions. Endpoint fusion is worse than the
 raw matcher alone. The two models have complementary metric profiles
 but are not directly ensemblable.
 
-## 5. Framework Audits
+## 5. Structural Fusion Information Gate
+
+Before inserting raw internal evidence into P8, a cross-scene
+incrementality audit compared:
+
+```text
+base: p8_gradient + texture
+added: raw entropy + peak confidence + cycle error
+       + GT-free scale-aligned raw/P8 disagreement + raw gradient
+```
+
+For P8 boundary compression (`directional retention < 0.5`):
+
+```text
+all boundaries:     AUROC 0.70493 -> 0.70478
+visible boundaries: AUROC 0.70996 -> 0.70911
+```
+
+The largest positive delta was only `+0.00042`; visible-boundary
+deltas were negative and scene directions were inconsistent. The gate
+failed. Do not train structural fusion from the current raw evidence;
+it is redundant with P8 gradient and texture for this target.
+
+## 6. Framework Audits
 
 The 2026-12-21 audits identified concrete pipeline issues:
 
@@ -65,14 +88,14 @@ The 2026-12-21 audits identified concrete pipeline issues:
 Fixes and re-evaluations are retained in `docs/FRAMEWORK_FIXES_20261221.md`.
 The final `test_eval_valid.jsonl` removes 17 invalid canyon2 frames.
 
-## 6. Protocol Limitation
+## 7. Protocol Limitation
 
 The balanced current-repository experiments use a within-scene temporal
 split. They are not scene-isolated leave-one-scene-out experiments.
 Cross-line endpoint comparisons against old P8 checkpoints therefore
 cannot prove architectural generalization to unseen scenes.
 
-## 7. Current Decision
+## 8. Current Decision
 
 Stop dense fusion, stronger visibility weighting, and additional
 output-head tuning. Keep the raw stereo line as a strong calibrated

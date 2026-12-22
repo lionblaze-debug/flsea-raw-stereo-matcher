@@ -116,6 +116,15 @@ whereas P8 is a 26.19M-parameter temporal system with sparse stereo
 supervision. Existing cost-volume audits also show that directional
 boundary evidence is already lost upstream before output aggregation.
 
+A zero-training incrementality audit tested whether raw entropy, peak
+confidence, cycle error, P8-aligned raw disagreement, and raw gradient
+improve prediction of P8 boundary compression beyond P8 gradient and
+texture. The cross-scene frame-macro AUROC changed by at most `+0.00042`
+for all boundaries and was negative on visible boundaries. Structural
+fusion of the current raw evidence into P8 therefore lacks an
+information basis and was not trained. See
+`docs/STEREO_PRIOR_FOR_P8_20261222.md`.
+
 ## Example Predictions
 
 The cover image is one of six representative examples in

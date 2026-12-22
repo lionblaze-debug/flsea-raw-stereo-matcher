@@ -1,0 +1,241 @@
+{
+  "protocol": {
+    "raw_checkpoint": "/home/liuziang/project/ARC-Depth/runs/RAW_WITHIN3/within3_balanced_20261221/ace02/seed20261219/best.pt",
+    "manifest": "/home/liuziang/project/ARC-Depth/manifests_protocols/within3_temporal/test_eval_valid.jsonl",
+    "scenes": [
+      "canyon1",
+      "canyon2",
+      "rock_garden2"
+    ],
+    "frames_per_scene": 16,
+    "pixels_per_frame": 1000,
+    "feature_names": [
+      "p8_gradient",
+      "texture",
+      "raw_entropy",
+      "raw_pmax",
+      "raw_cycle_error",
+      "raw_disagreement",
+      "raw_gradient"
+    ],
+    "feature_sets": {
+      "base": [
+        "p8_gradient",
+        "texture"
+      ],
+      "base_plus_visibility": [
+        "p8_gradient",
+        "texture",
+        "raw_entropy",
+        "raw_pmax",
+        "raw_cycle_error"
+      ],
+      "base_plus_dense_disagreement": [
+        "p8_gradient",
+        "texture",
+        "raw_disagreement",
+        "raw_gradient"
+      ],
+      "full": [
+        "p8_gradient",
+        "texture",
+        "raw_entropy",
+        "raw_pmax",
+        "raw_cycle_error",
+        "raw_disagreement",
+        "raw_gradient"
+      ]
+    },
+    "target": "P8 directional retention < 0.5 on GT boundary",
+    "p8_resolution": [
+      320,
+      640
+    ],
+    "raw_resolution": [
+      360,
+      640
+    ]
+  },
+  "groups": {
+    "all_boundary": {
+      "frames": 48,
+      "boundary_pixels": 2209631,
+      "models": {
+        "base": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.77597825,
+              "pooled_auroc": 0.774589375,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.664481,
+              "pooled_auroc": 0.664014921875,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.6743245,
+              "pooled_auroc": 0.6744423125,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7049279166666667,
+          "delta_vs_base": 0.0
+        },
+        "base_plus_visibility": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.77673775,
+              "pooled_auroc": 0.776087015625,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.66936,
+              "pooled_auroc": 0.669738046875,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.66993525,
+              "pooled_auroc": 0.67001878125,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7053443333333332,
+          "delta_vs_base": 0.00041641666666658583
+        },
+        "base_plus_dense_disagreement": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.7776732500000001,
+              "pooled_auroc": 0.77659675,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.66613275,
+              "pooled_auroc": 0.665436296875,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.6716467500000001,
+              "pooled_auroc": 0.671622484375,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7051509166666667,
+          "delta_vs_base": 0.00022300000000008424
+        },
+        "full": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.77507525,
+              "pooled_auroc": 0.77451396875,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.6695505,
+              "pooled_auroc": 0.66990828125,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.6697,
+              "pooled_auroc": 0.66973015625,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.70477525,
+          "delta_vs_base": -0.00015266666666668982
+        }
+      }
+    },
+    "visible_boundary": {
+      "frames": 48,
+      "boundary_pixels": 1947214,
+      "models": {
+        "base": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.7817959999999999,
+              "pooled_auroc": 0.7801711875,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.67168875,
+              "pooled_auroc": 0.67177134375,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.676386,
+              "pooled_auroc": 0.676529765625,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7099569166666666,
+          "delta_vs_base": 0.0
+        },
+        "base_plus_visibility": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.78155625,
+              "pooled_auroc": 0.780311875,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.6765635000000001,
+              "pooled_auroc": 0.67708965625,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.670925,
+              "pooled_auroc": 0.67085534375,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7096815833333334,
+          "delta_vs_base": -0.0002753333333331831
+        },
+        "base_plus_dense_disagreement": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.7830425000000001,
+              "pooled_auroc": 0.781712875,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.67317525,
+              "pooled_auroc": 0.673031875,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.6713795,
+              "pooled_auroc": 0.671408234375,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7091990833333334,
+          "delta_vs_base": -0.0007578333333332354
+        },
+        "full": {
+          "per_scene": {
+            "canyon1": {
+              "frame_macro_auroc": 0.780165,
+              "pooled_auroc": 0.778918265625,
+              "frames": 16
+            },
+            "canyon2": {
+              "frame_macro_auroc": 0.67686025,
+              "pooled_auroc": 0.677318140625,
+              "frames": 16
+            },
+            "rock_garden2": {
+              "frame_macro_auroc": 0.6703125,
+              "pooled_auroc": 0.670336375,
+              "frames": 16
+            }
+          },
+          "macro_frame_auroc": 0.7091125833333334,
+          "delta_vs_base": -0.0008443333333332248
+        }
+      }
+    }
+  }
+}
