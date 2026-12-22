@@ -16,12 +16,13 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 cd "$ARC_DEPTH_ROOT"
 
-ARM="${1:?arm required: baseline, baseline_long, baseline_long_temporal, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
+ARM="${1:?arm required: baseline, baseline_long, baseline_long_temporal variants, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
 SEED="${2:?seed required}"
 TAG="${TAG:-within3_balanced_20261221}"
 DEVICE="${DEVICE:-cpu}"
 TEMPORAL_TRACK_ROOT="${TEMPORAL_TRACK_ROOT:-$ARC_DEPTH_ROOT/sparse_anchors/P8_TEMPORAL_TRACKS_FIXED}"
 TEMPORAL_TRACK_WEIGHT="${TEMPORAL_TRACK_WEIGHT:-0.25}"
+TEMPORAL_TRACK_MODE="${TEMPORAL_TRACK_MODE:-real}"
 TEMPORAL_TRACK_WARMUP_STEPS="${TEMPORAL_TRACK_WARMUP_STEPS:-100}"
 TEMPORAL_TRACK_RAMP_STEPS="${TEMPORAL_TRACK_RAMP_STEPS:-200}"
 TEMPORAL_TRACK_MIN_POINTS="${TEMPORAL_TRACK_MIN_POINTS:-8}"
@@ -60,6 +61,38 @@ case "$ARM" in
     PHOTO_WEIGHT=0.10
     CENSUS_WEIGHT=0.05
     CONTRASTIVE_WEIGHT=0.05
+    ;;
+  baseline_long_temporal_w010)
+    ANCHOR_WEIGHT=1.0
+    ANCHOR_CE_RATIO=1.0
+    PHOTO_WEIGHT=0.10
+    CENSUS_WEIGHT=0.05
+    CONTRASTIVE_WEIGHT=0.05
+    TEMPORAL_TRACK_WEIGHT=0.10
+    ;;
+  baseline_long_temporal_w050)
+    ANCHOR_WEIGHT=1.0
+    ANCHOR_CE_RATIO=1.0
+    PHOTO_WEIGHT=0.10
+    CENSUS_WEIGHT=0.05
+    CONTRASTIVE_WEIGHT=0.05
+    TEMPORAL_TRACK_WEIGHT=0.50
+    ;;
+  baseline_long_temporal_wrong)
+    ANCHOR_WEIGHT=1.0
+    ANCHOR_CE_RATIO=1.0
+    PHOTO_WEIGHT=0.10
+    CENSUS_WEIGHT=0.05
+    CONTRASTIVE_WEIGHT=0.05
+    TEMPORAL_TRACK_MODE=wrong_frame
+    ;;
+  baseline_long_temporal_shuffle)
+    ANCHOR_WEIGHT=1.0
+    ANCHOR_CE_RATIO=1.0
+    PHOTO_WEIGHT=0.10
+    CENSUS_WEIGHT=0.05
+    CONTRASTIVE_WEIGHT=0.05
+    TEMPORAL_TRACK_MODE=spatial_shuffle
     ;;
   ace02)
     ANCHOR_WEIGHT=0.1
@@ -119,10 +152,11 @@ EVAL_EVERY="${EVAL_EVERY:-100}"
 mkdir -p "$OUT"
 
 temporal_track_args=()
-if [[ "$ARM" == "baseline_long_temporal" ]]; then
+if [[ "$ARM" == baseline_long_temporal* ]]; then
   temporal_track_args+=(
     --temporal-track-root "$TEMPORAL_TRACK_ROOT"
     --temporal-track-weight "$TEMPORAL_TRACK_WEIGHT"
+    --temporal-track-mode "$TEMPORAL_TRACK_MODE"
     --temporal-track-warmup-steps "$TEMPORAL_TRACK_WARMUP_STEPS"
     --temporal-track-ramp-steps "$TEMPORAL_TRACK_RAMP_STEPS"
     --temporal-track-min-points "$TEMPORAL_TRACK_MIN_POINTS"

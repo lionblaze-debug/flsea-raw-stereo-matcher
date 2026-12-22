@@ -236,6 +236,11 @@ def parse_args() -> argparse.Namespace:
         default=0.0,
     )
     parser.add_argument(
+        "--temporal-track-mode",
+        choices=("real", "wrong_frame", "spatial_shuffle"),
+        default="real",
+    )
+    parser.add_argument(
         "--temporal-track-warmup-steps",
         type=int,
         default=0,
@@ -532,7 +537,7 @@ def prepare_raw_frames(
         transform_meters,
     )
     frames = []
-    for record in records:
+    for record_index, record in enumerate(records):
         image_key = str(
             record.get("image", record.get("target_image"))
         )
@@ -708,9 +713,33 @@ def prepare_raw_frames(
             > 0.0
         )
         if temporal_track_enabled:
+            cache_image_key = image_key
+            temporal_track_mode = str(
+                getattr(
+                    args,
+                    "temporal_track_mode",
+                    "real",
+                )
+            )
+            if temporal_track_mode == "wrong_frame":
+                current_scene = str(
+                    record.get("scene", "")
+                )
+                for offset in range(1, len(records)):
+                    candidate = records[
+                        (record_index + offset) % len(records)
+                    ]
+                    if str(candidate.get("scene", "")) == current_scene:
+                        cache_image_key = str(
+                            candidate.get(
+                                "image",
+                                candidate.get("target_image"),
+                            )
+                        )
+                        break
             cache_path = (
                 Path(temporal_track_root)
-                / Path(image_key).with_suffix(".npz")
+                / Path(cache_image_key).with_suffix(".npz")
             )
             if cache_path.exists():
                 with np.load(cache_path) as cache_data:
@@ -773,6 +802,27 @@ def prepare_raw_frames(
                                     np.float32
                                 )
                             )
+                            if (
+                                temporal_track_mode
+                                == "spatial_shuffle"
+                                and len(temporal_track_depth) > 1
+                            ):
+                                seed_value = sum(
+                                    (index + 1) * ord(character)
+                                    for index, character in enumerate(
+                                        image_key
+                                    )
+                                ) % (2**32 - 1)
+                                permutation = np.random.default_rng(
+                                    seed_value
+                                ).permutation(
+                                    len(temporal_track_depth)
+                                )
+                                temporal_track_depth = (
+                                    temporal_track_depth[
+                                        permutation
+                                    ]
+                                )
         if include_gt:
             depth_key = (
                 record["depth"]
@@ -2231,6 +2281,9 @@ def main() -> int:
                 ),
                 "temporal_track_weight": float(
                     args.temporal_track_weight
+                ),
+                "temporal_track_mode": str(
+                    args.temporal_track_mode
                 ),
                 "temporal_track_warmup_steps": int(
                     args.temporal_track_warmup_steps
