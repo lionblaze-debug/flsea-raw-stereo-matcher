@@ -16,10 +16,15 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-8}"
 cd "$ARC_DEPTH_ROOT"
 
-ARM="${1:?arm required: baseline, baseline_long, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
+ARM="${1:?arm required: baseline, baseline_long, baseline_long_temporal, ace00, ace02, ce1_photo, mid, vis_mild, or vis_sharp}"
 SEED="${2:?seed required}"
 TAG="${TAG:-within3_balanced_20261221}"
 DEVICE="${DEVICE:-cpu}"
+TEMPORAL_TRACK_ROOT="${TEMPORAL_TRACK_ROOT:-$ARC_DEPTH_ROOT/sparse_anchors/P8_TEMPORAL_TRACKS_FIXED}"
+TEMPORAL_TRACK_WEIGHT="${TEMPORAL_TRACK_WEIGHT:-0.25}"
+TEMPORAL_TRACK_WARMUP_STEPS="${TEMPORAL_TRACK_WARMUP_STEPS:-100}"
+TEMPORAL_TRACK_RAMP_STEPS="${TEMPORAL_TRACK_RAMP_STEPS:-200}"
+TEMPORAL_TRACK_MIN_POINTS="${TEMPORAL_TRACK_MIN_POINTS:-8}"
 PROTOCOL="$ARC_DEPTH_ROOT/manifests_protocols/within3_temporal"
 STAGE1="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/${TAG}/stage1/seed${SEED}"
 INIT="$STAGE1/best.pt"
@@ -43,6 +48,13 @@ case "$ARM" in
     CONTRASTIVE_WEIGHT=0.05
     ;;
   baseline_long)
+    ANCHOR_WEIGHT=1.0
+    ANCHOR_CE_RATIO=1.0
+    PHOTO_WEIGHT=0.10
+    CENSUS_WEIGHT=0.05
+    CONTRASTIVE_WEIGHT=0.05
+    ;;
+  baseline_long_temporal)
     ANCHOR_WEIGHT=1.0
     ANCHOR_CE_RATIO=1.0
     PHOTO_WEIGHT=0.10
@@ -106,6 +118,17 @@ MAX_STEPS="${MAX_STEPS:-200}"
 EVAL_EVERY="${EVAL_EVERY:-100}"
 mkdir -p "$OUT"
 
+temporal_track_args=()
+if [[ "$ARM" == "baseline_long_temporal" ]]; then
+  temporal_track_args+=(
+    --temporal-track-root "$TEMPORAL_TRACK_ROOT"
+    --temporal-track-weight "$TEMPORAL_TRACK_WEIGHT"
+    --temporal-track-warmup-steps "$TEMPORAL_TRACK_WARMUP_STEPS"
+    --temporal-track-ramp-steps "$TEMPORAL_TRACK_RAMP_STEPS"
+    --temporal-track-min-points "$TEMPORAL_TRACK_MIN_POINTS"
+  )
+fi
+
 python -u scripts/train_raw_separate_stereo_matcher.py \
   --root "$ARC_DEPTH_DATA" \
   --project-root "$ARC_DEPTH_ROOT" \
@@ -141,5 +164,6 @@ python -u scripts/train_raw_separate_stereo_matcher.py \
   --boundary-anchor-weight 2.0 \
   --boundary-neighbor-radius 48.0 \
   --boundary-depth-ratio 1.25 \
+  "${temporal_track_args[@]}" \
   --seed "$SEED" \
   --device "$DEVICE"

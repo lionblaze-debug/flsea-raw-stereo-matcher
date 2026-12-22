@@ -77,6 +77,20 @@
         "max_steps_override": 1000,
         "eval_every_override": 100
       },
+      "baseline_long_temporal": {
+        "anchor_weight": 1.0,
+        "anchor_ce_ratio": 1.0,
+        "photo_weight": 0.1,
+        "census_weight": 0.05,
+        "contrastive_weight": 0.05,
+        "max_steps_override": 1000,
+        "eval_every_override": 100,
+        "temporal_track_weight": 0.25,
+        "temporal_track_warmup_steps": 100,
+        "temporal_track_ramp_steps": 200,
+        "temporal_track_min_points": 8,
+        "inference_interface": "pair_only"
+      },
       "ce1_photo": {
         "anchor_weight": 0.1,
         "anchor_ce_ratio": 1.0,

@@ -104,6 +104,24 @@ endpoint hit@5:          0.94108 -> 0.95231
 remains the endpoint/occlusion specialist. See
 `docs/RAW_WITHIN3_LONG_BUDGET_20261222.md`.
 
+### Temporal-Track Training Supervision
+
+The training loop can borrow the P8 temporal-track cache as a
+scale-free supervised loss. The inference network remains pair-only and
+unchanged. Across three seeds and scenes, this further improves:
+
+```text
+dense_score_clean:       0.28926 -> 0.28677
+visible boundary AbsRel: 0.17913 -> 0.17688
+occluded boundary AbsRel: 0.27119 -> 0.26854
+endpoint hit@5:          0.95231 -> 0.95485
+```
+
+All three scenes improve on dense, visible-boundary, and
+occluded-boundary metrics. `baseline_long_temporal` is the new
+pair-only dense method. See
+`docs/RAW_WITHIN3_TEMPORAL_TRACK_20261222.md`.
+
 ### Clean `ace00` Re-Screen
 
 The hard-bin anchor-CE-off arm (`ace00`) was re-tested on the clean

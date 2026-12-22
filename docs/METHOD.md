@@ -65,6 +65,12 @@ The dense objectives include:
 - contrastive cost-volume supervision;
 - bidirectional cycle visibility weighting.
 
+For the promoted `baseline_long_temporal` recipe, the training loop can
+also read the P8 temporal-track cache. It samples predicted left depth
+at cached track points and applies a weighted, frame-centered log-depth
+smooth-L1 loss. The temporal-track weight is ramped from zero, and the
+inference graph remains the original pair-only stereo network.
+
 Dense cycle visibility uses both prediction directions and a calibrated
 reprojection check. The archived soft visibility parameters are
 `dense_visibility_floor = 0.20` and `occlusion_temperature = 0.25` for

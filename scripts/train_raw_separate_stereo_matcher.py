@@ -221,6 +221,40 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=4,
     )
+    parser.add_argument(
+        "--temporal-track-root",
+        type=Path,
+        default=None,
+        help=(
+            "Optional P8 temporal-track cache root used for "
+            "training-only auxiliary supervision"
+        ),
+    )
+    parser.add_argument(
+        "--temporal-track-weight",
+        type=float,
+        default=0.0,
+    )
+    parser.add_argument(
+        "--temporal-track-warmup-steps",
+        type=int,
+        default=0,
+    )
+    parser.add_argument(
+        "--temporal-track-ramp-steps",
+        type=int,
+        default=1,
+    )
+    parser.add_argument(
+        "--temporal-track-min-points",
+        type=int,
+        default=8,
+    )
+    parser.add_argument(
+        "--max-temporal-track-points",
+        type=int,
+        default=512,
+    )
     parser.add_argument("--shared-encoder", action="store_true")
     parser.add_argument("--seed", type=int, default=20261219)
     parser.add_argument(
@@ -247,6 +281,9 @@ class RawStereoFrame:
     gt_right_depth: np.ndarray | None
     raw_matches: int
     boundary_anchors: int
+    temporal_track_points: np.ndarray | None = None
+    temporal_track_depth: np.ndarray | None = None
+    temporal_track_weight: np.ndarray | None = None
 
 
 class RawStereoDataset(Dataset):
@@ -254,9 +291,13 @@ class RawStereoDataset(Dataset):
         self,
         frames: list[RawStereoFrame],
         max_points: int,
+        max_temporal_track_points: int = 512,
     ) -> None:
         self.frames = frames
         self.max_points = int(max_points)
+        self.max_temporal_track_points = int(
+            max_temporal_track_points
+        )
 
     def __len__(self) -> int:
         return len(self.frames)
@@ -280,6 +321,16 @@ class RawStereoDataset(Dataset):
             (self.max_points,),
             dtype=torch.bool,
         )
+        temporal_points = torch.zeros(
+            (self.max_temporal_track_points, 2),
+            dtype=torch.float32,
+        )
+        temporal_depth = torch.zeros(
+            (self.max_temporal_track_points,),
+            dtype=torch.float32,
+        )
+        temporal_weight = torch.zeros_like(temporal_depth)
+        temporal_count = 0
         points_left[:count] = torch.from_numpy(
             frame.points_left.astype(np.float32)
         )
@@ -302,6 +353,37 @@ class RawStereoDataset(Dataset):
             boundary[:count] = torch.from_numpy(
                 frame.boundary_flags
             )
+        if (
+            frame.temporal_track_points is not None
+            and frame.temporal_track_depth is not None
+            and frame.temporal_track_weight is not None
+        ):
+            temporal_count = min(
+                len(frame.temporal_track_points),
+                self.max_temporal_track_points,
+            )
+            if temporal_count:
+                temporal_points[:temporal_count] = (
+                    torch.from_numpy(
+                        frame.temporal_track_points[
+                            :temporal_count
+                        ].astype(np.float32)
+                    )
+                )
+                temporal_depth[:temporal_count] = (
+                    torch.from_numpy(
+                        frame.temporal_track_depth[
+                            :temporal_count
+                        ].astype(np.float32)
+                    )
+                )
+                temporal_weight[:temporal_count] = (
+                    torch.from_numpy(
+                        frame.temporal_track_weight[
+                            :temporal_count
+                        ].astype(np.float32)
+                    )
+                )
         output = {
             "left": torch.from_numpy(
                 frame.left.transpose(2, 0, 1)
@@ -317,6 +399,10 @@ class RawStereoDataset(Dataset):
             "weight": weights,
             "anchor_weight": anchor_weights,
             "boundary": boundary,
+            "temporal_track_points": temporal_points,
+            "temporal_track_depth": temporal_depth,
+            "temporal_track_weight": temporal_weight,
+            "temporal_track_count": temporal_count,
             "count": count,
             "image_key": frame.image_key,
         }
@@ -336,7 +422,7 @@ def collate_raw_frames(batch: list[dict]) -> dict:
     for key in batch[0]:
         if key == "image_key":
             output[key] = [item[key] for item in batch]
-        elif key == "count":
+        elif key in ("count", "temporal_track_count"):
             output[key] = torch.tensor(
                 [int(item[key]) for item in batch],
                 dtype=torch.long,
@@ -603,6 +689,90 @@ def prepare_raw_frames(
         boundary_flags = None
         gt_depth = None
         gt_right_depth = None
+        temporal_track_points = np.empty(
+            (0, 2),
+            dtype=np.float32,
+        )
+        temporal_track_depth = np.empty((0,), dtype=np.float32)
+        temporal_track_weight = np.empty((0,), dtype=np.float32)
+        temporal_track_root = getattr(
+            args,
+            "temporal_track_root",
+            None,
+        )
+        temporal_track_enabled = (
+            temporal_track_root is not None
+            and float(
+                getattr(args, "temporal_track_weight", 0.0)
+            )
+            > 0.0
+        )
+        if temporal_track_enabled:
+            cache_path = (
+                Path(temporal_track_root)
+                / Path(image_key).with_suffix(".npz")
+            )
+            if cache_path.exists():
+                with np.load(cache_path) as cache_data:
+                    if (
+                        "track_depth_map" in cache_data
+                        and "track_weight_map" in cache_data
+                    ):
+                        track_depth_map = np.asarray(
+                            cache_data["track_depth_map"],
+                            dtype=np.float32,
+                        )
+                        track_weight_map = np.asarray(
+                            cache_data["track_weight_map"],
+                            dtype=np.float32,
+                        )
+                        cache_height, cache_width = (
+                            track_depth_map.shape
+                        )
+                        ys, xs = np.nonzero(
+                            np.isfinite(track_depth_map)
+                            & (track_depth_map > 0)
+                            & np.isfinite(track_weight_map)
+                            & (track_weight_map > 0)
+                        )
+                        if len(xs):
+                            weights_local = track_weight_map[
+                                ys, xs
+                            ]
+                            max_track_points = int(
+                                getattr(
+                                    args,
+                                    "max_temporal_track_points",
+                                    512,
+                                )
+                            )
+                            if len(xs) > max_track_points:
+                                keep = np.argsort(
+                                    weights_local
+                                )[-max_track_points:]
+                                xs = xs[keep]
+                                ys = ys[keep]
+                            temporal_track_points = np.stack(
+                                [
+                                    xs.astype(np.float32)
+                                    * float(args.width)
+                                    / float(cache_width),
+                                    ys.astype(np.float32)
+                                    * float(args.height)
+                                    / float(cache_height),
+                                ],
+                                axis=1,
+                            )
+                            temporal_track_depth = (
+                                track_depth_map[ys, xs].astype(
+                                    np.float32
+                                )
+                            )
+                            temporal_track_weight = (
+                                track_weight_map[ys, xs].astype(
+                                    np.float32
+                                )
+                            )
         if include_gt:
             depth_key = (
                 record["depth"]
@@ -663,6 +833,21 @@ def prepare_raw_frames(
                 raw_matches=raw_matches,
                 boundary_anchors=int(
                     boundary_anchor_flags[selected].sum()
+                ),
+                temporal_track_points=(
+                    temporal_track_points
+                    if len(temporal_track_points)
+                    else None
+                ),
+                temporal_track_depth=(
+                    temporal_track_depth
+                    if len(temporal_track_depth)
+                    else None
+                ),
+                temporal_track_weight=(
+                    temporal_track_weight
+                    if len(temporal_track_weight)
+                    else None
                 ),
             )
         )
@@ -1498,6 +1683,67 @@ def anchor_loss(
     ).sum() / (weights * mask).sum().clamp_min(1.0)
 
 
+def temporal_track_log_depth_loss(
+    depth: torch.Tensor,
+    points: torch.Tensor,
+    target_depth: torch.Tensor,
+    weights: torch.Tensor,
+    counts: torch.Tensor,
+    width: int,
+    height: int,
+    min_points: int,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    sampled = sample_map(
+        depth,
+        points,
+        width,
+        height,
+    ).squeeze(-1)
+    losses = []
+    support = []
+    for index in range(depth.shape[0]):
+        mask = (
+            (weights[index] > 0)
+            & (target_depth[index] > 0)
+            & (sampled[index] > 0)
+            & torch.isfinite(sampled[index])
+        )
+        count = int(mask.sum())
+        support.append(
+            float(count)
+            / max(int(counts[index]), 1)
+        )
+        if count < int(min_points):
+            continue
+        predicted_log = torch.log(
+            sampled[index, mask].clamp_min(1e-5)
+        )
+        target_log = torch.log(
+            target_depth[index, mask].clamp_min(1e-5)
+        )
+        predicted_log = predicted_log - predicted_log.mean()
+        target_log = target_log - target_log.mean()
+        error = F.smooth_l1_loss(
+            predicted_log,
+            target_log,
+            beta=0.10,
+            reduction="none",
+        )
+        local_weight = weights[index, mask]
+        losses.append(
+            (error * local_weight).sum()
+            / local_weight.sum().clamp_min(1e-6)
+        )
+    coverage = (
+        depth.new_tensor(sum(support) / max(len(support), 1))
+        if support
+        else depth.new_zeros(())
+    )
+    if not losses:
+        return depth.new_zeros(()), coverage
+    return torch.stack(losses).mean(), coverage
+
+
 def symmetric_contrastive_loss(
     left_features: torch.Tensor,
     right_features: torch.Tensor,
@@ -1746,6 +1992,7 @@ def main() -> int:
             RawStereoDataset(
                 train_frames,
                 args.max_points,
+                args.max_temporal_track_points,
             ),
             batch_size=args.batch_size,
             shuffle=True,
@@ -1756,7 +2003,11 @@ def main() -> int:
         )
     )
     val_loader = DataLoader(
-        RawStereoDataset(val_frames, args.max_points),
+        RawStereoDataset(
+            val_frames,
+            args.max_points,
+            args.max_temporal_track_points,
+        ),
         batch_size=args.batch_size,
         shuffle=False,
         num_workers=0,
@@ -1973,6 +2224,36 @@ def main() -> int:
                         for frame in val_frames
                     )
                 ),
+                "temporal_track_root": (
+                    str(args.temporal_track_root)
+                    if args.temporal_track_root is not None
+                    else None
+                ),
+                "temporal_track_weight": float(
+                    args.temporal_track_weight
+                ),
+                "temporal_track_warmup_steps": int(
+                    args.temporal_track_warmup_steps
+                ),
+                "temporal_track_ramp_steps": int(
+                    args.temporal_track_ramp_steps
+                ),
+                "temporal_track_min_points": int(
+                    args.temporal_track_min_points
+                ),
+                "temporal_track_train_frames": int(
+                    sum(
+                        frame.temporal_track_points is not None
+                        for frame in train_frames
+                    )
+                ),
+                "temporal_track_train_points": int(
+                    sum(
+                        len(frame.temporal_track_points)
+                        for frame in train_frames
+                        if frame.temporal_track_points is not None
+                    )
+                ),
                 "init_checkpoint": (
                     str(args.init_checkpoint)
                     if args.init_checkpoint is not None
@@ -2022,6 +2303,18 @@ def main() -> int:
             weights = batch["weight"].to(device)
             anchor_weights = batch[
                 "anchor_weight"
+            ].to(device)
+            temporal_track_points = batch[
+                "temporal_track_points"
+            ].to(device)
+            temporal_track_depth = batch[
+                "temporal_track_depth"
+            ].to(device)
+            temporal_track_weight = batch[
+                "temporal_track_weight"
+            ].to(device)
+            temporal_track_count = batch[
+                "temporal_track_count"
             ].to(device)
             batch_size = left.shape[0]
             left_k_batch = left_k.expand(batch_size, -1, -1)
@@ -2362,6 +2655,46 @@ def main() -> int:
                     output_rl["target_small"],
                 )
             )
+            temporal_track_scale = (
+                float(args.temporal_track_weight)
+                * min(
+                    max(
+                        (
+                            step
+                            - int(
+                                args.temporal_track_warmup_steps
+                            )
+                        )
+                        / max(
+                            int(args.temporal_track_ramp_steps),
+                            1,
+                        ),
+                        0.0,
+                    ),
+                    1.0,
+                )
+                if args.temporal_track_weight > 0
+                else 0.0
+            )
+            if temporal_track_scale > 0:
+                (
+                    temporal_track,
+                    temporal_track_coverage,
+                ) = temporal_track_log_depth_loss(
+                    output_lr["depth"],
+                    temporal_track_points,
+                    temporal_track_depth,
+                    temporal_track_weight,
+                    temporal_track_count,
+                    args.width,
+                    args.height,
+                    args.temporal_track_min_points,
+                )
+            else:
+                temporal_track = output_lr["depth"].new_zeros(())
+                temporal_track_coverage = (
+                    output_lr["depth"].new_zeros(())
+                )
             loss = (
                 args.anchor_weight * anchor_lr
                 + args.anchor_weight * anchor_rl
@@ -2370,6 +2703,7 @@ def main() -> int:
                 + args.lr_consistency_weight * cycle_loss
                 + args.smooth_weight * smooth
                 + args.contrastive_weight * contrastive
+                + temporal_track_scale * temporal_track
             )
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
@@ -2393,6 +2727,15 @@ def main() -> int:
                     "cycle": float(cycle_loss.detach()),
                     "smooth": float(smooth.detach()),
                     "contrastive": float(contrastive.detach()),
+                    "temporal_track": float(
+                        temporal_track.detach()
+                    ),
+                    "temporal_track_scale": float(
+                        temporal_track_scale
+                    ),
+                    "temporal_track_coverage": float(
+                        temporal_track_coverage.detach()
+                    ),
                     "visibility_lr": float(
                         visibility_lr.mean().detach()
                     ),
