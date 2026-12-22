@@ -1,5 +1,8 @@
 # Raw Stereo LOSO3 Fold0 Pilot - 2026-12-22
 
+Historical pilot report. The completed three-fold result is recorded
+in `RAW_LOSO3_THREEFOLD_20261222.md`.
+
 ## Protocol
 
 - Clean `loso3_folds/fold0`.

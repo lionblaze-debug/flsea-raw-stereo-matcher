@@ -127,15 +127,25 @@ exact same-frame temporal correspondence is not required.
 `baseline_long_temporal_w050` is the final pair-only dense method. See
 `docs/TEMPORAL_MECHANISM_CONTROLS_20261222.md`.
 
-### Cross-Scene LOSO3 Pilot
+### Cross-Scene LOSO3 Result
 
-On clean `loso3_folds/fold0` (train `canyon1+canyon2`, held-out
-`rock_garden2`), the temporal-track arm improves dense score
-`0.25758 -> 0.25240`, visible boundary `0.15209 -> 0.14724`,
-occluded boundary `0.21681 -> 0.21220`, and endpoint hit@5
-`93.11% -> 93.76%`. Endpoint median changes by only `+0.0056 px`.
-This is a strong single-fold cross-scene pilot. See
-`docs/RAW_LOSO3_FOLD0_PILOT_20261222.md`.
+On the clean three-fold LOSO3 protocol, with held-out scenes
+`rock_garden2`, `canyon2`, and `canyon1`, `temporal_w050` beats
+`baseline_long` on all three folds:
+
+```text
+dense_score_clean:       0.28737 -> 0.28003
+scaled AbsRel:           0.65964 -> 0.64156
+visible boundary AbsRel: 0.17985 -> 0.17306
+occluded boundary AbsRel:0.30755 -> 0.29904
+endpoint hit@5:          0.94098 -> 0.94556
+```
+
+The dense and primary boundary gains are positive on 3/3 folds.
+Endpoint hit@5 improves on 3/3 folds, while endpoint median changes
+by a small `+0.00844 px`. This is a complete three-fold, single-seed
+scene-isolated screen. See
+`docs/RAW_LOSO3_THREEFOLD_20261222.md`.
 
 ### Clean `ace00` Re-Screen
 
@@ -189,8 +199,9 @@ metrics. The complete candidate set and exact values are recorded in
 - Stronger cycle-visibility weighting degraded dense metrics.
 - Output-space fusion with P8 failed for both dense and endpoint
   metrics.
-- The current main checkpoints use a within-scene temporal split, not
-  scene-isolated leave-one-scene-out training.
+- The three-seed main robustness table uses a within-scene temporal
+  split. The scene-isolated LOSO3 table currently uses one seed and
+  should be treated as a cross-scene screen until it is expanded.
 - The repository preserves identified framework issues in the audit
   reports; read `docs/FRAMEWORK_INTERNAL_AUDIT_20261221.md` before
   interpreting comparisons.
