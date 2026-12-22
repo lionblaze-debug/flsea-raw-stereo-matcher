@@ -127,6 +127,16 @@ exact same-frame temporal correspondence is not required.
 `baseline_long_temporal_w050` is the final pair-only dense method. See
 `docs/TEMPORAL_MECHANISM_CONTROLS_20261222.md`.
 
+### Cross-Scene LOSO3 Pilot
+
+On clean `loso3_folds/fold0` (train `canyon1+canyon2`, held-out
+`rock_garden2`), the temporal-track arm improves dense score
+`0.25758 -> 0.25240`, visible boundary `0.15209 -> 0.14724`,
+occluded boundary `0.21681 -> 0.21220`, and endpoint hit@5
+`93.11% -> 93.76%`. Endpoint median changes by only `+0.0056 px`.
+This is a strong single-fold cross-scene pilot. See
+`docs/RAW_LOSO3_FOLD0_PILOT_20261222.md`.
+
 ### Clean `ace00` Re-Screen
 
 The hard-bin anchor-CE-off arm (`ace00`) was re-tested on the clean

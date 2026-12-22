@@ -59,7 +59,23 @@ Mechanism controls show:
 The promoted method is `baseline_long_temporal_w050`; its mechanism is
 best described as spatially coherent track-depth supervision.
 
-## 4. `ace00` Endpoint Specialist
+## 4. Cross-Scene LOSO3 Pilot Succeeds
+
+On clean LOSO3 fold0 (`canyon1+canyon2` train, `rock_garden2`
+held out), `temporal_w050` improves over `baseline_long`:
+
+```text
+dense_score_clean:       0.25758 -> 0.25240
+scaled_abs_rel:          0.58274 -> 0.56595
+visible boundary AbsRel: 0.15209 -> 0.14724
+occluded boundary AbsRel:0.21681 -> 0.21220
+endpoint hit@5:          0.93105 -> 0.93756
+```
+
+Endpoint median changes by only `+0.0056 px`. This is a single-fold,
+single-seed cross-scene pilot; folds 1 and 2 remain required.
+
+## 5. `ace00` Endpoint Specialist
 
 The hard-bin anchor-CE-off arm was re-tested on the clean balanced
 protocol without `rock_garden1` selection. It robustly improves
@@ -76,7 +92,7 @@ worsens dense score, visible smooth/boundary AbsRel, projectable
 boundary AbsRel, and texture leak. The Pareto gate fails. Keep
 `ace00` only as an endpoint/occlusion-geometry specialist.
 
-## 5. Stronger Cycle-Visibility Weighting Fails
+## 6. Stronger Cycle-Visibility Weighting Fails
 
 The cycle signal is a valid occlusion observation, but stronger
 visibility reweighting does not help the dense objective:
@@ -89,14 +105,14 @@ visibility reweighting does not help the dense objective:
 The branch was stopped. Do not train a new visibility head or lower the
 visibility floor further.
 
-## 6. Zero-Training Dense Fusion Fails
+## 7. Zero-Training Dense Fusion Fails
 
 Dense log-depth fusion between P8 and the raw matcher is worse than P8
 alone on all measured dense regions. Endpoint fusion is worse than the
 raw matcher alone. The two models have complementary metric profiles
 but are not directly ensemblable.
 
-## 7. Structural Fusion Information Gate
+## 8. Structural Fusion Information Gate
 
 Before inserting raw internal evidence into P8, a cross-scene
 incrementality audit compared:
@@ -119,7 +135,7 @@ deltas were negative and scene directions were inconsistent. The gate
 failed. Do not train structural fusion from the current raw evidence;
 it is redundant with P8 gradient and texture for this target.
 
-## 8. Framework Audits
+## 9. Framework Audits
 
 The 2026-12-21 audits identified concrete pipeline issues:
 
@@ -135,14 +151,14 @@ The 2026-12-21 audits identified concrete pipeline issues:
 Fixes and re-evaluations are retained in `docs/FRAMEWORK_FIXES_20261221.md`.
 The final `test_eval_valid.jsonl` removes 17 invalid canyon2 frames.
 
-## 9. Protocol Limitation
+## 10. Protocol Limitation
 
 The balanced current-repository experiments use a within-scene temporal
 split. They are not scene-isolated leave-one-scene-out experiments.
 Cross-line endpoint comparisons against old P8 checkpoints therefore
 cannot prove architectural generalization to unseen scenes.
 
-## 10. Current Decision
+## 11. Current Decision
 
 Stop dense fusion, stronger visibility weighting, and additional
 output-head tuning. Keep the raw stereo line as a strong calibrated
