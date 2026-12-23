@@ -1,0 +1,18 @@
+{
+  "method": "tracked_w075",
+  "exact_combination_found": false,
+  "tier1_works": [
+    "Flow2Stereo (CVPR 2020, arXiv:2004.02138)",
+    "Stereo Matching by Self-supervision of Multiscopic Vision (IROS 2021, arXiv:2104.04170)",
+    "Towards Keypoint Guided Self-Supervised Depth Estimation (VISIGRAPP 2020, arXiv:2011.03091)",
+    "SAFT (IEEE TNNLS 2026, DOI 10.1109/TNNLS.2025.3618666)",
+    "Self-Supervised Monocular Depth Hints (ICCV 2019, arXiv:1909.09051)",
+    "DualNet (AAAI 2025, DOI 10.1609/aaai.v39i8.32882)",
+    "BRD-Stereo (Symmetry 2026, DOI 10.3390/sym18111819)",
+    "AquaStereo (ECCV 2026, arXiv:2607.04303)"
+  ],
+  "defensible_narrow_claim": "Teacher-free, pretraining-free training-only trackability-selected sparse stereo hints for from-scratch pair-only calibrated stereo.",
+  "novelty_level": "narrow incremental composition with strong empirical/domain evidence",
+  "main_risk": "Each component has close prior art; broad novelty claims will be rejected.",
+  "recommended_next_priority": "Second underwater dataset and direct comparison against closest prior-art style baselines."
+}
