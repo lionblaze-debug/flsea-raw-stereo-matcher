@@ -17,7 +17,7 @@ generated manifests, checkpoints, or Slurm logs.
 ## What This Method Is
 
 The model consumes a synchronized left/right raw RGB pair. Each camera
-is independently undistorted, resized to `360 x 640`, and normalized.
+is independently undistorted, resized to `640 × 360` (宽 × 高), and normalized.
 The network has independent left and right encoders and predicts depth
 through a calibrated inverse-depth cost volume.
 
@@ -81,6 +81,11 @@ macro over three scenes and three seeds:
 | `occluded_boundary_abs_rel` | 0.28241 | 0.27119 | 0.27610 | **0.26170** |
 | `endpoint_error_median_px` | 2.14984 | **2.14050** | **1.96412** | 2.14458 |
 | `boundary_endpoint_error_median_px` | 2.20714 | 2.18544 | **2.03386** | 2.18085 |
+
+**指标归属（不可跨臂拼接引用）**：`tracked_w075` 是最终稠密深度臂，上表中
+`dense_score_clean` 与各 AbsRel 边界指标以它为准；`ace02` 是端点重投影中位误差
+（endpoint median）专项臂，1.96412 / 2.03386 px 两个端点指标只属于 `ace02`，
+不是同一个模型同时取得的成绩。对外汇报时稠密指标与端点指标须分别标注对应臂。
 
 The final pair-only dense method is `tracked_w075`. `ace02` remains
 the endpoint-median specialist. Intermediate dense/endpoint arms and
