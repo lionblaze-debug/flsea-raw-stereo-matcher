@@ -205,6 +205,26 @@ tracked SIFT selection alone. SQUID is therefore reported as a
 domain-transfer limitation, not as cross-dataset evidence for the
 final method. See `docs/SQUID_EXTERNAL_STRESS_TEST_20261223.md`.
 
+### GT-Free SQUID Adaptation Screen
+
+A short self-supervised adaptation screen tested whether target-domain
+signals can recover external performance. Dense photo/census/cycle
+adaptation failed and increased texture leak. Adding calibrated
+SIFT anchors derived only from SQUID RGB pairs and camera calibration
+reversed the direction in a single-seed, four-fold
+leave-one-scene-out screen:
+
+| Metric at step 25 | Baseline 0 -> 25 | w075 0 -> 25 |
+| --- | ---: | ---: |
+| four-fold macro scaled AbsRel | 0.38722 -> **0.37963** | 0.39581 -> **0.38885** |
+| visible boundary AbsRel | 0.41056 -> **0.40093** | 0.42009 -> **0.41181** |
+| texture leak | 0.75951 -> **0.74507** | 0.78302 -> **0.76072** |
+
+Both models improve on 4/4 held-out scenes for dense score, scaled
+AbsRel, and boundary metrics. The adapted baseline remains better than
+adapted w075, so this does not reverse the relative FLSea ranking.
+See `docs/SQUID_SELF_SUPERVISED_ADAPT_20261224.md`.
+
 ### Clean `ace00` Re-Screen
 
 The hard-bin anchor-CE-off arm (`ace00`) was re-tested on the clean
@@ -261,6 +281,9 @@ metrics. The complete candidate set and exact values are recorded in
   both use `tracked_w075`; inference remains pair-only.
 - The FLSea-trained `tracked_w075` does not generalize zero-shot to
   SQUID; `baseline_long` remains stronger on the external dataset.
+- GT-free SQUID SIFT-anchor adaptation improves both checkpoints, but
+  remains a single-seed screening result and does not close the
+  `w075`-versus-baseline gap.
 - The repository preserves identified framework issues in the audit
   reports; read `docs/FRAMEWORK_INTERNAL_AUDIT_20261221.md` before
   interpreting comparisons.
