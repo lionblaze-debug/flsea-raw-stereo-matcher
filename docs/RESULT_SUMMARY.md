@@ -45,6 +45,23 @@ temporal_w050 endpoint hit@5:            0.95024
 
 The dense and primary boundary gains hold on 6/6 held-out pairs.
 
+## Unvalidated Hint Isolation
+
+Seed `20261219`, balanced within-scene valid test:
+
+```text
+baseline_long dense:       0.28547
+validated hints dense:     0.28101
+unvalidated hints dense:   0.27998
+
+baseline_long occluded:    0.26829
+validated hints occluded:  0.26261
+unvalidated hints occluded:0.26149
+```
+
+Sparse stereo hints drive the gain; cross-frame PnP/cycle validation
+does not provide measurable additional value in this protocol.
+
 ## Frozen Cross-Line Audit
 
 ```text

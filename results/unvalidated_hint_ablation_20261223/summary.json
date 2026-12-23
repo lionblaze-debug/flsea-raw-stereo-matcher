@@ -1,0 +1,103 @@
+{
+  "protocol": "within3_temporal_seed20261219",
+  "stage1_tag": "within3_balanced_20261221",
+  "track_weight": 0.5,
+  "warmup_steps": 100,
+  "ramp_steps": 200,
+  "budget_steps": 1000,
+  "selected_step_all_arms": 900,
+  "cache": {
+    "covered_frames": 4275,
+    "candidate_count_median": 251,
+    "validated_count_median": 189,
+    "candidate_minus_validated_median": 56,
+    "train_frames": 240,
+    "validated_train_points": 49352,
+    "unvalidated_train_points": 63016
+  },
+  "macro": {
+    "selection_score_clean": {
+      "baseline": 0.410030,
+      "validated": 0.401838,
+      "unvalidated": 0.400816
+    },
+    "dense_score_clean": {
+      "baseline": 0.285474,
+      "validated": 0.281006,
+      "unvalidated": 0.279984
+    },
+    "scaled_abs_rel": {
+      "baseline": 0.610682,
+      "validated": 0.594252,
+      "unvalidated": 0.593144
+    },
+    "visible_smooth_abs_rel": {
+      "baseline": 0.148074,
+      "validated": 0.143086,
+      "unvalidated": 0.142268
+    },
+    "visible_boundary_abs_rel": {
+      "baseline": 0.176273,
+      "validated": 0.172207,
+      "unvalidated": 0.171193
+    },
+    "occluded_boundary_abs_rel": {
+      "baseline": 0.268290,
+      "validated": 0.262607,
+      "unvalidated": 0.261495
+    },
+    "projectable_boundary_abs_rel": {
+      "baseline": 0.186885,
+      "validated": 0.182538,
+      "unvalidated": 0.181534
+    },
+    "visible_boundary_gradient_auroc": {
+      "baseline": 0.563199,
+      "validated": 0.564802,
+      "unvalidated": 0.564835
+    },
+    "texture_leak": {
+      "baseline": 1.265892,
+      "validated": 1.261595,
+      "unvalidated": 1.262528
+    },
+    "scaled_std_ratio": {
+      "baseline": 2.987912,
+      "validated": 2.951256,
+      "unvalidated": 2.951672
+    },
+    "endpoint_error_median_px": {
+      "baseline": 2.116161,
+      "validated": 2.115348,
+      "unvalidated": 2.115856
+    },
+    "endpoint_hit_at_5px": {
+      "baseline": 0.954642,
+      "validated": 0.958561,
+      "unvalidated": 0.959326
+    },
+    "boundary_endpoint_error_median_px": {
+      "baseline": 2.170649,
+      "validated": 2.160841,
+      "unvalidated": 2.162020
+    },
+    "boundary_endpoint_hit_at_5px": {
+      "baseline": 0.928362,
+      "validated": 0.934007,
+      "unvalidated": 0.934889
+    }
+  },
+  "unvalidated_minus_baseline": {
+    "dense_score_clean": -0.00549,
+    "visible_boundary_abs_rel": -0.00508,
+    "occluded_boundary_abs_rel": -0.00680,
+    "endpoint_hit_at_5px": 0.00469
+  },
+  "unvalidated_minus_validated": {
+    "dense_score_clean": -0.00102,
+    "visible_boundary_abs_rel": -0.00101,
+    "occluded_boundary_abs_rel": -0.00111,
+    "endpoint_hit_at_5px": 0.00076
+  },
+  "conclusion": "No supported incremental benefit from PnP/cycle validation."
+}

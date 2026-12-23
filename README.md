@@ -127,6 +127,15 @@ exact same-frame temporal correspondence is not required.
 `baseline_long_temporal_w050` is the final pair-only dense method. See
 `docs/TEMPORAL_MECHANISM_CONTROLS_20261222.md`.
 
+A follow-up isolation removed PnP and source-depth cycle validation
+while retaining all temporally matched SIFT candidates. The
+unvalidated variant reached dense score `0.27998` versus `0.28101`
+for the validated cache on seed `20261219`, and was slightly better
+on visible and occluded boundaries in all three scenes. The evidence
+therefore supports sparse stereo-hint supervision, not cross-frame
+PnP validation as the source of the gain. See
+`docs/UNVALIDATED_HINT_ABLATION_20261223.md`.
+
 ### Cross-Scene LOSO3 Result
 
 On the clean three-fold LOSO3 protocol with two seeds, yielding six

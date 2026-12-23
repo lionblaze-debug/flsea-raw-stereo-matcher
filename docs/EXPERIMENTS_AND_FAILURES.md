@@ -59,6 +59,25 @@ Mechanism controls show:
 The promoted method is `baseline_long_temporal_w050`; its mechanism is
 best described as spatially coherent track-depth supervision.
 
+### 3.1 PnP Validation Does Not Add Measurable Value
+
+A same-seed, same-stage1, same-budget isolation compared the
+validated P8 hint cache with all temporally matched SIFT candidates
+using target semi-dense stereo depth but no PnP, no source-depth
+cycle check, and uniform weights:
+
+```text
+dense_score_clean:       0.28547 baseline -> 0.28101 validated -> 0.27998 unvalidated
+visible boundary AbsRel: 0.17627 baseline -> 0.17221 validated -> 0.17119 unvalidated
+occluded boundary AbsRel:0.26829 baseline -> 0.26261 validated -> 0.26149 unvalidated
+```
+
+Unvalidated is slightly better than validated on all primary
+dense/boundary metrics in all three scenes, while the difference is
+small and single-seed. The supported conclusion is that sparse
+stereo hints and their spatial coherence drive the gain; PnP/cycle
+verification is not supported as a separate novelty.
+
 ## 4. Two-Seed Cross-Scene LOSO3 Passes All Six Pairs
 
 On the clean three-fold LOSO3 protocol with two seeds,
