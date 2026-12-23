@@ -180,6 +180,26 @@ held-out pairs. It beats old validated `w050` on the primary dense and
 boundary AbsRel metrics in 5/6 pairs. See
 `docs/TRACKED_W075_FINAL_20261223.md`.
 
+### External SQUID Stress Test
+
+The FLSea-trained checkpoints were evaluated zero-shot on the SQUID
+underwater stereo dataset with preserve-aspect resizing, 50 valid
+synchronized pairs, and three seeds. The FLSea gain does not transfer:
+
+| Metric | `baseline_long` | `w050` | `tracked_w075` |
+| --- | ---: | ---: | ---: |
+| `dense_score_clean` | **0.60797** | 0.62882 | 0.63015 |
+| `scaled_abs_rel` | **0.45057** | 0.46752 | 0.46929 |
+| `visible_boundary_abs_rel` | **0.49726** | 0.51801 | 0.51998 |
+| `texture_leak` | **0.80423** | 0.82496 | 0.83461 |
+
+The regression increases monotonically with tracked-hint weight. A
+static-random hint control also regresses, so the external penalty is
+associated with FLSea sparse-hint supervision in general rather than
+tracked SIFT selection alone. SQUID is therefore reported as a
+domain-transfer limitation, not as cross-dataset evidence for the
+final method. See `docs/SQUID_EXTERNAL_STRESS_TEST_20261223.md`.
+
 ### Clean `ace00` Re-Screen
 
 The hard-bin anchor-CE-off arm (`ace00`) was re-tested on the clean
@@ -234,6 +254,8 @@ metrics. The complete candidate set and exact values are recorded in
   metrics.
 - The final three-seed main robustness table and two-seed LOSO3 table
   both use `tracked_w075`; inference remains pair-only.
+- The FLSea-trained `tracked_w075` does not generalize zero-shot to
+  SQUID; `baseline_long` remains stronger on the external dataset.
 - The repository preserves identified framework issues in the audit
   reports; read `docs/FRAMEWORK_INTERNAL_AUDIT_20261221.md` before
   interpreting comparisons.
