@@ -1,0 +1,88 @@
+{
+  "model": "tracked_w075 SeparateStereoCostVolumeNet",
+  "checkpoint_file": "stereo_tracked_w075_seed20261219_best.pt",
+  "checkpoint_sha256": "1481f4cccc797c2eab3b7eb8bc288e5d770fe773190f5c2f45d52f21956ea278",
+  "onnx_file": "tracked_w075_seed20261219_depth.onnx",
+  "onnx_sha256": "6a83dc79c6280c634c2ef1aecf59a1c20d568629d60eaf7763802c3dd7696830",
+  "onnx_size_bytes": 27546222,
+  "opset": 17,
+  "model_config": {
+    "num_depth_bins": 64,
+    "min_depth": 0.5,
+    "max_depth": 12.0,
+    "shared_encoder": false,
+    "input_mode": "rgb"
+  },
+  "inputs": {
+    "left": [
+      1,
+      3,
+      360,
+      640
+    ],
+    "right": [
+      1,
+      3,
+      360,
+      640
+    ],
+    "left_k": [
+      1,
+      3,
+      3
+    ],
+    "right_k": [
+      1,
+      3,
+      3
+    ],
+    "transform": [
+      1,
+      4,
+      4
+    ]
+  },
+  "input_dtype": "float32",
+  "preprocessing": "left/right RGB must be undistorted/rectified, resized to 640x360, and independently per-channel normalized using the 1st and 99th percentiles of each image; K matrices are scaled to the inference resolution and transform is in meters",
+  "outputs": {
+    "depth": [
+      1,
+      1,
+      360,
+      640
+    ],
+    "entropy": [
+      1,
+      1,
+      360,
+      640
+    ]
+  },
+  "depth_unit": "meter",
+  "depth_range": [
+    0.5,
+    12.0
+  ],
+  "torch_version": "2.8.0+cpu",
+  "onnxruntime_version": "1.19.2",
+  "verification": {
+    "depth_shape": [
+      1,
+      1,
+      360,
+      640
+    ],
+    "entropy_shape": [
+      1,
+      1,
+      360,
+      640
+    ],
+    "depth_max_abs_error": 0.0024695396423339844,
+    "depth_mean_abs_error": 6.601251516258344e-05,
+    "entropy_max_abs_error": 0.0004533529281616211,
+    "entropy_mean_abs_error": 4.188848106423393e-05,
+    "depth_allclose_atol_5e-3_rtol_1e-2": true,
+    "entropy_allclose_atol_5e-3_rtol_1e-2": true
+  }
+}

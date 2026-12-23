@@ -165,6 +165,24 @@ boundary, AUROC, texture leak, and endpoint hit@5. Right hints are
 valid but lower-value per unit weight and are excluded from the final
 budget allocation. See `docs/BILATERAL_HINT_GAP_20261223.md`.
 
+## ONNX Export
+
+The canonical `tracked_w075` seed20261219 checkpoint is exported to
+`onnx/tracked_w075_seed20261219_depth.onnx`:
+
+- inputs: left/right RGB `[1, 3, 360, 640]`, calibrated `left_k` and
+  `right_k` `[1, 3, 3]`, and `transform [1, 4, 4]` in meters;
+- preprocessing: undistort/rectify, resize to `640x360`, then
+  independently per-channel normalize each image using its 1st and
+  99th percentiles;
+- outputs: `depth` and `entropy`, both `[1, 1, 360, 640]`, float32;
+- depth range `[0.5, 12.0]` meters;
+- opset 17, single self-contained file (about 26.3 MiB);
+- ONNX Runtime `CPUExecutionProvider` verification against PyTorch:
+  mean depth error `6.60e-5 m`, maximum `2.47 mm`.
+
+See `docs/ONNX_EXPORT.md` and the adjacent `.metadata.json`.
+
 ### Cross-Scene LOSO3 Result
 
 On the clean three-fold LOSO3 protocol with two seeds, yielding six
