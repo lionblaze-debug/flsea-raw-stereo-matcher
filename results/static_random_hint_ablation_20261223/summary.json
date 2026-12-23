@@ -1,0 +1,99 @@
+{
+  "protocol": "within3_temporal_seed20261219",
+  "stage1_tag": "within3_balanced_20261221",
+  "track_weight": 0.5,
+  "warmup_steps": 100,
+  "ramp_steps": 200,
+  "budget_steps": 1000,
+  "tracked_train_frames": 240,
+  "tracked_train_points": 63016,
+  "static_train_frames": 240,
+  "static_train_points": 63016,
+  "macro": {
+    "selection_score_clean": {
+      "baseline": 0.410030,
+      "validated": 0.401838,
+      "tracked": 0.400816,
+      "static_random": 0.402569
+    },
+    "dense_score_clean": {
+      "baseline": 0.285474,
+      "validated": 0.281006,
+      "tracked": 0.279984,
+      "static_random": 0.281611
+    },
+    "scaled_abs_rel": {
+      "baseline": 0.610682,
+      "validated": 0.594252,
+      "tracked": 0.593144,
+      "static_random": 0.596339
+    },
+    "visible_smooth_abs_rel": {
+      "baseline": 0.148074,
+      "validated": 0.143086,
+      "tracked": 0.142268,
+      "static_random": 0.144240
+    },
+    "visible_boundary_abs_rel": {
+      "baseline": 0.176273,
+      "validated": 0.172207,
+      "tracked": 0.171193,
+      "static_random": 0.172894
+    },
+    "occluded_boundary_abs_rel": {
+      "baseline": 0.268290,
+      "validated": 0.262607,
+      "tracked": 0.261495,
+      "static_random": 0.261931
+    },
+    "projectable_boundary_abs_rel": {
+      "baseline": 0.186885,
+      "validated": 0.182538,
+      "tracked": 0.181534,
+      "static_random": 0.183061
+    },
+    "visible_boundary_gradient_auroc": {
+      "baseline": 0.563199,
+      "validated": 0.564802,
+      "tracked": 0.564835,
+      "static_random": 0.565129
+    },
+    "texture_leak": {
+      "baseline": 1.265892,
+      "validated": 1.261595,
+      "tracked": 1.262528,
+      "static_random": 1.264021
+    },
+    "scaled_std_ratio": {
+      "baseline": 2.987912,
+      "validated": 2.951256,
+      "tracked": 2.951672,
+      "static_random": 2.950679
+    },
+    "endpoint_error_median_px": {
+      "baseline": 2.116161,
+      "validated": 2.115348,
+      "tracked": 2.115856,
+      "static_random": 2.114020
+    },
+    "endpoint_hit_at_5px": {
+      "baseline": 0.954642,
+      "validated": 0.958561,
+      "tracked": 0.959326,
+      "static_random": 0.959457
+    },
+    "boundary_endpoint_error_median_px": {
+      "baseline": 2.170649,
+      "validated": 2.160841,
+      "tracked": 2.162020,
+      "static_random": 2.163579
+    },
+    "boundary_endpoint_hit_at_5px": {
+      "baseline": 0.928362,
+      "validated": 0.934007,
+      "tracked": 0.934889,
+      "static_random": 0.934359
+    }
+  },
+  "conclusion": "Sparse stereo hints are primary; trackability adds a small consistent increment; PnP validation adds none."
+}

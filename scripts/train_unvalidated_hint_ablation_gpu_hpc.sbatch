@@ -18,9 +18,10 @@ export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
 cd "$ARC_DEPTH_ROOT"
 
 PROTOCOL="$ARC_DEPTH_ROOT/manifests_protocols/within3_temporal"
-STAGE1="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/within3_balanced_20261221/stage1/seed20261219/best.pt"
+SEED="${1:-20261219}"
+STAGE1="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/within3_balanced_20261221/stage1/seed${SEED}/best.pt"
 HINTS="$ARC_DEPTH_ROOT/sparse_anchors/UNVALIDATED_STEREO_HINTS_FULL"
-OUT="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/unvalidated_hint_ablation_20261223/baseline_long_temporal_unvalidated/seed20261219"
+OUT="$ARC_DEPTH_ROOT/runs/RAW_WITHIN3/unvalidated_hint_ablation_20261223/baseline_long_temporal_unvalidated/seed${SEED}"
 mkdir -p "$OUT"
 
 python -u scripts/train_raw_separate_stereo_matcher.py \
@@ -64,5 +65,5 @@ python -u scripts/train_raw_separate_stereo_matcher.py \
   --temporal-track-warmup-steps 100 \
   --temporal-track-ramp-steps 200 \
   --temporal-track-min-points 8 \
-  --seed 20261219 \
+  --seed "$SEED" \
   --device cuda

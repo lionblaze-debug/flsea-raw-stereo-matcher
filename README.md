@@ -136,6 +136,22 @@ therefore supports sparse stereo-hint supervision, not cross-frame
 PnP validation as the source of the gain. See
 `docs/UNVALIDATED_HINT_ABLATION_20261223.md`.
 
+A static-random control sampled the same number of target-frame
+semi-dense stereo pixels with uniform weights and no temporal
+matching. It recovered most of the gain over baseline, while tracked
+SIFT selection retained a small consistent increment on dense,
+visible-boundary, and occluded-boundary metrics in three scenes. See
+`docs/STATIC_RANDOM_HINT_ABLATION_20261223.md`.
+
+The simplified unvalidated arm was replicated across all three seeds
+and improves over `baseline_long` on dense, scaled, visible-boundary,
+occluded-boundary, AUROC, and endpoint hit@5 metrics in 9/9
+scene-seed pairs. Relative to validated `temporal_w050`, it improves
+AbsRel and endpoint median but loses on texture leak, boundary AUROC,
+and endpoint hit@5. The validated arm therefore remains the final
+structural-fidelity checkpoint. See
+`docs/UNVALIDATED_HINT_THREE_SEED_20261223.md`.
+
 ### Cross-Scene LOSO3 Result
 
 On the clean three-fold LOSO3 protocol with two seeds, yielding six

@@ -1,0 +1,103 @@
+{
+  "protocol": "within3_temporal_three_seed",
+  "seeds": [
+    20261219,
+    20261220,
+    20261221
+  ],
+  "scenes": [
+    "canyon1",
+    "canyon2",
+    "rock_garden2"
+  ],
+  "macro": {
+    "selection_score_clean": {
+      "baseline": 0.416771,
+      "validated": 0.408863,
+      "unvalidated": 0.407687
+    },
+    "dense_score_clean": {
+      "baseline": 0.289258,
+      "validated": 0.284125,
+      "unvalidated": 0.283726
+    },
+    "scaled_abs_rel": {
+      "baseline": 0.622106,
+      "validated": 0.610285,
+      "unvalidated": 0.605653
+    },
+    "visible_smooth_abs_rel": {
+      "baseline": 0.154148,
+      "validated": 0.147199,
+      "unvalidated": 0.147666
+    },
+    "visible_boundary_abs_rel": {
+      "baseline": 0.179131,
+      "validated": 0.174859,
+      "unvalidated": 0.174085
+    },
+    "occluded_boundary_abs_rel": {
+      "baseline": 0.271192,
+      "validated": 0.266047,
+      "unvalidated": 0.264780
+    },
+    "projectable_boundary_abs_rel": {
+      "baseline": 0.189835,
+      "validated": 0.185255,
+      "unvalidated": 0.184495
+    },
+    "visible_boundary_gradient_auroc": {
+      "baseline": 0.559492,
+      "validated": 0.562936,
+      "unvalidated": 0.561436
+    },
+    "texture_leak": {
+      "baseline": 1.270537,
+      "validated": 1.263282,
+      "unvalidated": 1.266310
+    },
+    "scaled_std_ratio": {
+      "baseline": 3.043971,
+      "validated": 3.021236,
+      "unvalidated": 3.015935
+    },
+    "endpoint_error_median_px": {
+      "baseline": 2.140503,
+      "validated": 2.144280,
+      "unvalidated": 2.137636
+    },
+    "endpoint_hit_at_5px": {
+      "baseline": 0.952309,
+      "validated": 0.958377,
+      "unvalidated": 0.957333
+    },
+    "boundary_endpoint_error_median_px": {
+      "baseline": 2.185441,
+      "validated": 2.181187,
+      "unvalidated": 2.177375
+    },
+    "boundary_endpoint_hit_at_5px": {
+      "baseline": 0.927858,
+      "validated": 0.935289,
+      "unvalidated": 0.933988
+    }
+  },
+  "wins_unvalidated_vs_baseline": {
+    "dense_score_clean": 9,
+    "scaled_abs_rel": 9,
+    "visible_boundary_abs_rel": 9,
+    "occluded_boundary_abs_rel": 9,
+    "visible_boundary_gradient_auroc": 9,
+    "endpoint_hit_at_5px": 9,
+    "texture_leak": 7
+  },
+  "wins_unvalidated_vs_validated": {
+    "dense_score_clean": 7,
+    "scaled_abs_rel": 9,
+    "visible_boundary_abs_rel": 7,
+    "occluded_boundary_abs_rel": 8,
+    "visible_boundary_gradient_auroc": 4,
+    "texture_leak": 1,
+    "endpoint_hit_at_5px": 5
+  }
+}

@@ -78,6 +78,33 @@ small and single-seed. The supported conclusion is that sparse
 stereo hints and their spatial coherence drive the gain; PnP/cycle
 verification is not supported as a separate novelty.
 
+### 3.2 Static Random Hints Recover Most Of The Gain
+
+A static control sampled uniform random target-frame semi-dense
+stereo pixels with per-frame counts matched exactly to the tracked
+hint cache, the same depth source, uniform weights, and no temporal
+matching:
+
+```text
+dense_score_clean:       0.28547 baseline -> 0.28161 static -> 0.27998 tracked
+visible boundary AbsRel: 0.17627 baseline -> 0.17289 static -> 0.17119 tracked
+occluded boundary AbsRel:0.26829 baseline -> 0.26193 static -> 0.26149 tracked
+```
+
+Static random hints recover most of the gain, showing that sparse
+stereo geometry is the primary signal. Tracked selection adds a small
+consistent improvement in all three scenes, but that increment is
+being replicated on additional seeds before becoming a headline
+claim.
+
+The simplified unvalidated arm was subsequently replicated on all
+three seeds. It beats baseline on dense, scaled, visible-boundary,
+occluded-boundary, boundary AUROC, and endpoint hit@5 metrics in 9/9
+scene-seed pairs. Against validated, it is a tradeoff: better AbsRel
+and endpoint median, worse texture leak, boundary AUROC, and endpoint
+hit@5. Keep validated `temporal_w050` as the final checkpoint and
+treat unvalidated as the simpler mechanism control.
+
 ## 4. Two-Seed Cross-Scene LOSO3 Passes All Six Pairs
 
 On the clean three-fold LOSO3 protocol with two seeds,

@@ -62,6 +62,41 @@ unvalidated hints occluded:0.26149
 Sparse stereo hints drive the gain; cross-frame PnP/cycle validation
 does not provide measurable additional value in this protocol.
 
+## Static Random Hint Control
+
+Seed `20261219`, balanced within-scene valid test:
+
+```text
+baseline_long dense:      0.28547
+static random hints dense:0.28161
+tracked hints dense:      0.27998
+
+baseline_long occluded:   0.26829
+static random occluded:   0.26193
+tracked hints occluded:   0.26149
+```
+
+Sparse stereo geometry supplies the main gain. Trackability selection
+adds a small consistent increment in three scenes and is pending
+multi-seed replication.
+
+The simplified unvalidated arm was replicated on all three seeds:
+
+```text
+baseline dense:       0.28926
+validated dense:      0.28412
+unvalidated dense:    0.28373
+
+baseline occluded:    0.27119
+validated occluded:   0.26605
+unvalidated occluded: 0.26478
+```
+
+Unvalidated beats baseline on all primary metrics in 9/9 pairs, but
+validated remains stronger on texture leak, boundary AUROC, and
+endpoint hit@5. Validated `temporal_w050` remains the final
+structural-fidelity checkpoint.
+
 ## Frozen Cross-Line Audit
 
 ```text
