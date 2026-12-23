@@ -1,5 +1,8 @@
 # Raw Stereo Clean LOSO3 Two-Seed Result - 2026-12-23
 
+Historical w050 result. The final method is `tracked_w075`; see
+`TRACKED_W075_FINAL_20261223.md`.
+
 ## Protocol
 
 - Clean three-scene LOSO3 protocol; `rock_garden1` is excluded.

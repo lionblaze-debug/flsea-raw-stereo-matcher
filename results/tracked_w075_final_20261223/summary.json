@@ -1,0 +1,113 @@
+{
+  "final_arm": "tracked_w075",
+  "hint_source": "unvalidated bidirectionally matched left-frame SIFT candidates with target semi-dense stereo depth",
+  "pnp_filtering": false,
+  "track_weight": 0.75,
+  "warmup_steps": 100,
+  "ramp_steps": 200,
+  "inference": "pair-only calibrated stereo",
+  "within3": {
+    "selection_score_clean": {
+      "baseline": 0.416771,
+      "old_validated_w050": 0.408863,
+      "tracked_w075": 0.404153
+    },
+    "dense_score_clean": {
+      "baseline": 0.289258,
+      "old_validated_w050": 0.284125,
+      "tracked_w075": 0.280612
+    },
+    "scaled_abs_rel": {
+      "baseline": 0.622106,
+      "old_validated_w050": 0.610285,
+      "tracked_w075": 0.603342
+    },
+    "visible_boundary_abs_rel": {
+      "baseline": 0.179131,
+      "old_validated_w050": 0.174859,
+      "tracked_w075": 0.171568
+    },
+    "occluded_boundary_abs_rel": {
+      "baseline": 0.271192,
+      "old_validated_w050": 0.266047,
+      "tracked_w075": 0.261703
+    },
+    "projectable_boundary_abs_rel": {
+      "baseline": 0.189835,
+      "old_validated_w050": 0.185255,
+      "tracked_w075": 0.181862
+    },
+    "visible_boundary_gradient_auroc": {
+      "baseline": 0.559492,
+      "old_validated_w050": 0.562936,
+      "tracked_w075": 0.563822
+    },
+    "texture_leak": {
+      "baseline": 1.270537,
+      "old_validated_w050": 1.263282,
+      "tracked_w075": 1.261662
+    },
+    "endpoint_error_median_px": {
+      "baseline": 2.140503,
+      "old_validated_w050": 2.144280,
+      "tracked_w075": 2.144579
+    },
+    "endpoint_hit_at_5px": {
+      "baseline": 0.952309,
+      "old_validated_w050": 0.958377,
+      "tracked_w075": 0.960738
+    }
+  },
+  "loso3": {
+    "selection_score_clean": {
+      "baseline": 0.431690,
+      "old_validated_w050": 0.422432,
+      "tracked_w075": 0.418418
+    },
+    "dense_score_clean": {
+      "baseline": 0.285480,
+      "old_validated_w050": 0.279843,
+      "tracked_w075": 0.277362
+    },
+    "scaled_abs_rel": {
+      "baseline": 0.660492,
+      "old_validated_w050": 0.644089,
+      "tracked_w075": 0.636043
+    },
+    "visible_boundary_abs_rel": {
+      "baseline": 0.177974,
+      "old_validated_w050": 0.172888,
+      "tracked_w075": 0.170373
+    },
+    "occluded_boundary_abs_rel": {
+      "baseline": 0.305606,
+      "old_validated_w050": 0.298918,
+      "tracked_w075": 0.295425
+    },
+    "projectable_boundary_abs_rel": {
+      "baseline": 0.206111,
+      "old_validated_w050": 0.200547,
+      "tracked_w075": 0.197697
+    },
+    "visible_boundary_gradient_auroc": {
+      "baseline": 0.569979,
+      "old_validated_w050": 0.572179,
+      "tracked_w075": 0.572044
+    },
+    "texture_leak": {
+      "baseline": 1.371708,
+      "old_validated_w050": 1.364579,
+      "tracked_w075": 1.362272
+    },
+    "endpoint_error_median_px": {
+      "baseline": 2.094089,
+      "old_validated_w050": 2.098365,
+      "tracked_w075": 2.099346
+    },
+    "endpoint_hit_at_5px": {
+      "baseline": 0.945595,
+      "old_validated_w050": 0.950241,
+      "tracked_w075": 0.949864
+    }
+  }
+}

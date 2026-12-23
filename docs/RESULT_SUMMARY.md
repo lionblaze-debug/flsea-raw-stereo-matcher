@@ -5,25 +5,25 @@
 Three scenes, three seeds, valid test manifests:
 
 ```text
-baseline dense_score_clean:              0.29358
-ace02 dense_score_clean:                 0.29741
-temporal_w050 dense_score_clean:         0.28412
+baseline_long dense_score_clean:         0.28926
+old validated w050 dense_score_clean:    0.28412
+final tracked_w075 dense_score_clean:    0.28061
 
-baseline visible boundary AbsRel:        0.18335
-ace02 visible boundary AbsRel:           0.18703
-temporal_w050 visible boundary AbsRel:   0.17486
+baseline_long visible boundary AbsRel:   0.17913
+old validated w050 visible boundary:     0.17486
+final tracked_w075 visible boundary:     0.17157
 
-baseline occluded boundary AbsRel:       0.28241
-ace02 occluded boundary AbsRel:          0.27610
-temporal_w050 occluded boundary AbsRel:  0.26605
+baseline_long occluded boundary AbsRel:  0.27119
+old validated w050 occluded boundary:    0.26605
+final tracked_w075 occluded boundary:    0.26170
 
-baseline endpoint median:                2.14984 px
-ace02 endpoint median:                   1.96412 px
-temporal_w050 endpoint median:           2.14428 px
+baseline_long endpoint hit@5:            0.95231
+old validated w050 endpoint hit@5:       0.95838
+final tracked_w075 endpoint hit@5:       0.96074
 ```
 
-`temporal_w050` is the final pair-only dense method. `ace02` remains
-the endpoint-median specialist.
+`tracked_w075` is the final pair-only dense method. `ace02`/`ace00`
+remain endpoint-median specialists.
 
 ## Clean Cross-Scene LOSO3 Screen
 
@@ -31,19 +31,25 @@ Three held-out scenes, two seeds, six held-out fold-seed pairs:
 
 ```text
 baseline_long dense_score_clean:         0.28548
-temporal_w050 dense_score_clean:         0.27984
+old validated w050 dense_score_clean:    0.27984
+final tracked_w075 dense_score_clean:    0.27736
 
 baseline_long visible boundary AbsRel:   0.17797
-temporal_w050 visible boundary AbsRel:   0.17289
+old validated w050 visible boundary:     0.17289
+final tracked_w075 visible boundary:     0.17037
 
 baseline_long occluded boundary AbsRel:  0.30561
-temporal_w050 occluded boundary AbsRel:  0.29892
+old validated w050 occluded boundary:    0.29892
+final tracked_w075 occluded boundary:    0.29543
 
 baseline_long endpoint hit@5:            0.94559
-temporal_w050 endpoint hit@5:            0.95024
+old validated w050 endpoint hit@5:       0.95024
+final tracked_w075 endpoint hit@5:       0.94986
 ```
 
-The dense and primary boundary gains hold on 6/6 held-out pairs.
+`tracked_w075` beats baseline on dense, scaled, smooth, all boundary
+AbsRel, and texture-leak metrics in 6/6 held-out pairs. It beats old
+validated `w050` on primary dense and boundary AbsRel in 5/6 pairs.
 
 ## Unvalidated Hint Isolation
 
@@ -92,10 +98,11 @@ validated occluded:   0.26605
 unvalidated occluded: 0.26478
 ```
 
-Unvalidated beats baseline on all primary metrics in 9/9 pairs, but
-validated remains stronger on texture leak, boundary AUROC, and
-endpoint hit@5. Validated `temporal_w050` remains the final
-structural-fidelity checkpoint.
+At weight `0.50`, unvalidated beats baseline on all primary metrics in
+9/9 pairs but remains weaker than validated on texture leak, AUROC,
+and endpoint hit@5. Increasing the same unvalidated objective to
+weight `0.75` removes that tradeoff and becomes the final
+`tracked_w075` method.
 
 ## Frozen Cross-Line Audit
 

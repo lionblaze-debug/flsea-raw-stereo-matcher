@@ -102,25 +102,53 @@ three seeds. It beats baseline on dense, scaled, visible-boundary,
 occluded-boundary, boundary AUROC, and endpoint hit@5 metrics in 9/9
 scene-seed pairs. Against validated, it is a tradeoff: better AbsRel
 and endpoint median, worse texture leak, boundary AUROC, and endpoint
-hit@5. Keep validated `temporal_w050` as the final checkpoint and
-treat unvalidated as the simpler mechanism control.
+hit@5 at weight `0.50`.
 
-## 4. Two-Seed Cross-Scene LOSO3 Passes All Six Pairs
+### 3.3 Tracked W075 Is Promoted
 
-On the clean three-fold LOSO3 protocol with two seeds,
-`temporal_w050` improves over `baseline_long`:
+Raising the unvalidated left-hint loss weight from `0.50` to `0.75`
+improves the primary dense and boundary metrics further:
 
 ```text
-dense_score_clean:       0.28548 -> 0.27984
-scaled_abs_rel:          0.66049 -> 0.64409
-visible boundary AbsRel: 0.17797 -> 0.17289
-occluded boundary AbsRel:0.30561 -> 0.29892
-endpoint hit@5:          0.94559 -> 0.95024
+dense_score_clean:       0.28412 old w050 -> 0.28061 tracked_w075
+scaled_abs_rel:          0.61028 old w050 -> 0.60334 tracked_w075
+visible boundary AbsRel: 0.17486 old w050 -> 0.17157 tracked_w075
+occluded boundary AbsRel:0.26605 old w050 -> 0.26170 tracked_w075
+boundary AUROC:          0.56294 old w050 -> 0.56382 tracked_w075
+endpoint hit@5:          0.95838 old w050 -> 0.96074 tracked_w075
 ```
 
-The dense and primary boundary gains are positive on 6/6 held-out
-fold-seed pairs. Endpoint median changes by a small `+0.00428 px`.
-This is sufficient as the scene-isolated generalization evidence.
+Tracked `w075` beats old validated `w050` in 9/9 scene-seed pairs on
+dense, scaled, visible/occluded/projectable boundary AbsRel, AUROC,
+and endpoint hit@5. Endpoint median changes by a small `+0.00030 px`.
+It is now the final method.
+
+### 3.4 Right Hints Are Valid But Lower-Value
+
+Right-view hints pass an RGT GT audit (Spearman `0.96056`, affine
+AbsRel `0.02588`) and add a modest increment over left `w025`.
+However, at matched total hint weight `0.75`, left `0.75` beats
+left `0.50 + right 0.25` on dense, all boundary AbsRel metrics, AUROC,
+texture leak, and endpoint hit@5. At total weight `0.50`, left `0.50`
+also beats a 50/50 bilateral split. Bilateral supervision is excluded
+from the final budget allocation.
+
+## 4. Final Tracked W075 Cross-Scene LOSO3
+
+On the clean three-fold LOSO3 protocol with two seeds,
+`tracked_w075` improves over `baseline_long`:
+
+```text
+dense_score_clean:       0.28548 -> 0.27736
+scaled_abs_rel:          0.66049 -> 0.63604
+visible boundary AbsRel: 0.17797 -> 0.17037
+occluded boundary AbsRel:0.30561 -> 0.29543
+endpoint hit@5:          0.94559 -> 0.94986
+```
+
+Tracked `w075` beats baseline on dense, scaled, smooth, all boundary
+AbsRel metrics, and texture leak in 6/6 held-out pairs. It beats old
+validated `w050` on primary dense and boundary AbsRel in 5/6 pairs.
 
 ## 5. `ace00` Endpoint Specialist
 

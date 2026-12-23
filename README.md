@@ -50,11 +50,10 @@ network.
 The balanced within-scene experiment uses a two-stage recipe:
 
 1. train a shared stage1 checkpoint for 400 steps;
-2. continue for 200 steps under a selected loss arm.
+2. continue for 1000 steps under the selected loss arm.
 
-The main arms are `baseline` and `ace02`. Exact archived settings are
-in `configs/within3_balanced.json` and the `scripts/*within3*` entry
-points.
+The final dense arm is `tracked_w075`. Earlier 200-step screens are
+archived in `configs/within3_balanced.json`.
 
 ## Repository Layout
 
@@ -74,16 +73,16 @@ data/                      expected external data and manifest layout
 Balanced within-scene temporal protocol, final valid test manifests,
 macro over three scenes and three seeds:
 
-| Metric | original `baseline` | `ace02` | final `temporal_w050` |
-| --- | ---: | ---: | ---: |
-| `dense_score_clean` | 0.29358 | 0.29741 | **0.28412** |
-| `visible_smooth_abs_rel` | 0.15807 | 0.16704 | **0.14720** |
-| `visible_boundary_abs_rel` | 0.18335 | 0.18703 | **0.17486** |
-| `occluded_boundary_abs_rel` | 0.28241 | 0.27610 | **0.26605** |
-| `endpoint_error_median_px` | 2.14984 | **1.96412** | 2.14428 |
-| `boundary_endpoint_error_median_px` | 2.20714 | **2.03386** | 2.18119 |
+| Metric | original `baseline` | `baseline_long` | `ace02` | final `tracked_w075` |
+| --- | ---: | ---: | ---: | ---: |
+| `dense_score_clean` | 0.29358 | 0.28926 | 0.29741 | **0.28061** |
+| `visible_smooth_abs_rel` | 0.15807 | 0.15415 | 0.16704 | **0.14382** |
+| `visible_boundary_abs_rel` | 0.18335 | 0.17913 | 0.18703 | **0.17157** |
+| `occluded_boundary_abs_rel` | 0.28241 | 0.27119 | 0.27610 | **0.26170** |
+| `endpoint_error_median_px` | 2.14984 | **2.14050** | **1.96412** | 2.14458 |
+| `boundary_endpoint_error_median_px` | 2.20714 | 2.18544 | **2.03386** | 2.18085 |
 
-The final pair-only dense method is `temporal_w050`. `ace02` remains
+The final pair-only dense method is `tracked_w075`. `ace02` remains
 the endpoint-median specialist. Intermediate dense/endpoint arms and
 stronger visibility weighting did not pass the pre-registered Pareto
 gates.
@@ -105,27 +104,26 @@ endpoint hit@5:          0.94108 -> 0.95231
 remains the endpoint/occlusion specialist. See
 `docs/RAW_WITHIN3_LONG_BUDGET_20261222.md`.
 
-### Training-Only Track-Depth Supervision
+### Training-Only Tracked Stereo Hints
 
-The training loop can borrow the P8 temporal-track cache as a
-scale-free supervised loss. The inference network remains pair-only and
-unchanged. The final promoted recipe uses `temporal_track_weight=0.50`
-and improves over `baseline_long` across three seeds and scenes:
+The final recipe uses bidirectional SIFT matches between a target left
+frame and neighboring left frames, target semi-dense stereo depth at
+matched points, uniform weights, no PnP/source-cycle filtering, and a
+frame-centered log-depth loss with weight `0.75`. Inference remains
+pair-only and unchanged. Across three seeds and scenes:
 
 ```text
-dense_score_clean:       0.28926 -> 0.28412
-scaled AbsRel:           0.62211 -> 0.61028
-visible boundary AbsRel: 0.17913 -> 0.17486
-occluded boundary AbsRel:0.27119 -> 0.26605
-endpoint hit@5:          0.95231 -> 0.95838
+dense_score_clean:       0.28926 -> 0.28061
+scaled AbsRel:           0.62211 -> 0.60334
+visible boundary AbsRel: 0.17913 -> 0.17157
+occluded boundary AbsRel:0.27119 -> 0.26170
+endpoint hit@5:          0.95231 -> 0.96074
 ```
 
-All three scenes improve on dense, visible-boundary, and
-occluded-boundary metrics. Wrong-frame and spatial-shuffle controls
-show that spatially coherent track-depth structure is the key source;
-exact same-frame temporal correspondence is not required.
-`baseline_long_temporal_w050` is the final pair-only dense method. See
-`docs/TEMPORAL_MECHANISM_CONTROLS_20261222.md`.
+The final arm beats old validated `w050` on dense, scaled, all three
+boundary AbsRel metrics, AUROC, texture leak, and endpoint hit@5 in
+9/9 scene-seed pairs. Endpoint median is the known small tradeoff. See
+`docs/TRACKED_W075_FINAL_20261223.md`.
 
 A follow-up isolation removed PnP and source-depth cycle validation
 while retaining all temporally matched SIFT candidates. The
@@ -148,28 +146,39 @@ and improves over `baseline_long` on dense, scaled, visible-boundary,
 occluded-boundary, AUROC, and endpoint hit@5 metrics in 9/9
 scene-seed pairs. Relative to validated `temporal_w050`, it improves
 AbsRel and endpoint median but loses on texture leak, boundary AUROC,
-and endpoint hit@5. The validated arm therefore remains the final
-structural-fidelity checkpoint. See
+and endpoint hit@5 at weight `0.50`. Increasing the same unvalidated
+hint objective to weight `0.75` removes that structural tradeoff and
+becomes `tracked_w075`, the final method. See
 `docs/UNVALIDATED_HINT_THREE_SEED_20261223.md`.
+
+### Bilateral Hint Gap
+
+Right-view hints were audited on RGT GT (Spearman `0.9606`, affine
+AbsRel `0.0259`) and trained symmetrically. At matched total hint
+weight `0.75`, left `0.75` beat left `0.50 + right 0.25` on dense,
+boundary, AUROC, texture leak, and endpoint hit@5. Right hints are
+valid but lower-value per unit weight and are excluded from the final
+budget allocation. See `docs/BILATERAL_HINT_GAP_20261223.md`.
 
 ### Cross-Scene LOSO3 Result
 
 On the clean three-fold LOSO3 protocol with two seeds, yielding six
 held-out fold-seed pairs over `rock_garden2`, `canyon2`, and `canyon1`,
-`temporal_w050` beats `baseline_long`:
+`tracked_w075` beats `baseline_long`:
 
 ```text
-dense_score_clean:       0.28548 -> 0.27984
-scaled AbsRel:           0.66049 -> 0.64409
-visible boundary AbsRel: 0.17797 -> 0.17289
-occluded boundary AbsRel:0.30561 -> 0.29892
-endpoint hit@5:          0.94559 -> 0.95024
+dense_score_clean:       0.28548 -> 0.27736
+scaled AbsRel:           0.66049 -> 0.63604
+visible boundary AbsRel: 0.17797 -> 0.17037
+occluded boundary AbsRel:0.30561 -> 0.29543
+endpoint hit@5:          0.94559 -> 0.94986
 ```
 
-Dense, visible-boundary, occluded-boundary, projectable-boundary, and
-endpoint hit@5 gains are positive on 6/6 held-out pairs. Endpoint
-median changes by a small `+0.00428 px`. See
-`docs/RAW_LOSO3_TWOSEED_20261223.md`.
+Dense, scaled, smooth, visible-boundary, occluded-boundary,
+projectable-boundary, and texture-leak gains are positive on 6/6
+held-out pairs. It beats old validated `w050` on the primary dense and
+boundary AbsRel metrics in 5/6 pairs. See
+`docs/TRACKED_W075_FINAL_20261223.md`.
 
 ### Clean `ace00` Re-Screen
 
@@ -223,9 +232,8 @@ metrics. The complete candidate set and exact values are recorded in
 - Stronger cycle-visibility weighting degraded dense metrics.
 - Output-space fusion with P8 failed for both dense and endpoint
   metrics.
-- The three-seed main robustness table uses a within-scene temporal
-  split. The scene-isolated LOSO3 table uses two seeds across all
-  three folds.
+- The final three-seed main robustness table and two-seed LOSO3 table
+  both use `tracked_w075`; inference remains pair-only.
 - The repository preserves identified framework issues in the audit
   reports; read `docs/FRAMEWORK_INTERNAL_AUDIT_20261221.md` before
   interpreting comparisons.

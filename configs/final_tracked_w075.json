@@ -1,0 +1,48 @@
+{
+  "method": "tracked_w075",
+  "protocol": {
+    "within3_scenes": [
+      "canyon1",
+      "canyon2",
+      "rock_garden2"
+    ],
+    "excluded_scene": "rock_garden1",
+    "seeds": [
+      20261219,
+      20261220,
+      20261221
+    ],
+    "loso3_seeds": [
+      20261219,
+      20261220
+    ]
+  },
+  "input": {
+    "height": 360,
+    "width": 640,
+    "mode": "raw_calibrated_stereo_pair"
+  },
+  "training": {
+    "stage1_steps": 400,
+    "continuation_steps": 1000,
+    "learning_rate": 0.0001,
+    "hint_cache": "UNVALIDATED_STEREO_HINTS_FULL",
+    "loso3_hint_cache": "UNVALIDATED_STEREO_HINTS_LOSO_FULL",
+    "hint_source": "bidirectional target/neighbor left SIFT matches with target semi-dense stereo depth",
+    "pnp_filtering": false,
+    "source_depth_cycle_filtering": false,
+    "max_hint_points_per_frame": 512,
+    "hint_weights": "uniform",
+    "temporal_track_weight": 0.75,
+    "warmup_steps": 100,
+    "ramp_steps": 200,
+    "min_points": 8
+  },
+  "inference": {
+    "pair_only": true,
+    "pose_network": false,
+    "optical_flow": false,
+    "temporal_input": false,
+    "external_pretraining": false
+  }
+}

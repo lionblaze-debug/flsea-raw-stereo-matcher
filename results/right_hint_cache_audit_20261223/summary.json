@@ -1,0 +1,35 @@
+{
+  "mode": "right_trackable_stereo_hints",
+  "height": 360,
+  "width": 640,
+  "tasks": 4513,
+  "saved": 4093,
+  "audited": 3856,
+  "status_counts": {
+    "missing_left_hint": 238,
+    "saved": 4093,
+    "too_few_right_anchors": 182
+  },
+  "saved_with_at_least_8_points": 4004,
+  "actual_seed19_train_coverage": {
+    "left_frames": 240,
+    "left_points": 63016,
+    "right_frames": 240,
+    "right_points": 47825
+  },
+  "audit_gate": {
+    "spearman_median": 0.9605600957361267,
+    "affine_abs_rel_median": 0.025877884556934780,
+    "depth_ratio_median": 1.0142562203798247,
+    "spearman_target": 0.80,
+    "affine_abs_rel_limit": 0.15,
+    "pass": true
+  },
+  "distributions": {
+    "left_reference_count_median": 253.0,
+    "right_candidate_count_median": 196.0,
+    "right_saved_count_median": 178.0,
+    "right_anchor_count_median": 248.0,
+    "right_deficit_frames": 2782
+  }
+}

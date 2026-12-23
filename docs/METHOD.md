@@ -65,12 +65,14 @@ The dense objectives include:
 - contrastive cost-volume supervision;
 - bidirectional cycle visibility weighting.
 
-For the promoted `baseline_long_temporal_w050` recipe, the training
-loop reads the P8 temporal-track cache. It samples predicted left depth
-at cached track points and applies a weighted, frame-centered log-depth
-smooth-L1 loss with weight `0.50` after a 100-step warmup and 200-step
-ramp. The inference graph remains the original pair-only stereo
-network.
+For the final `tracked_w075` recipe, the training loop uses
+bidirectional SIFT matches between a target left frame and neighboring
+left frames, samples valid target semi-dense stereo depth at matched
+points, and keeps at most 512 uniformly weighted points per frame. It
+applies a frame-centered log-depth smooth-L1 loss with weight `0.75`
+after a 100-step warmup and 200-step ramp. No cross-frame PnP or
+source-depth cycle filter is used. The inference graph remains the
+original pair-only stereo network.
 
 Dense cycle visibility uses both prediction directions and a calibrated
 reprojection check. The archived soft visibility parameters are
@@ -96,9 +98,10 @@ framework re-audit.
 The final temporal-track arm uses 1000 continuation steps instead of
 the original 200-step schedule.
 
-Stage1 training runs for 400 steps. Each arm then continues from the
-same stage1 checkpoint for 200 steps at a lower learning rate. The
-complete arm matrix is archived in `configs/within3_balanced.json`.
+Stage1 training runs for 400 steps. The final dense arm continues from
+the same stage1 checkpoint for 1000 steps at a lower learning rate.
+Earlier 200-step screens are archived in
+`configs/within3_balanced.json`.
 
 ## 6. Evaluation
 

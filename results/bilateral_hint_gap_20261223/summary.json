@@ -1,0 +1,45 @@
+{
+  "right_hint_audit": {
+    "height": 360,
+    "width": 640,
+    "frames_saved": 4093,
+    "frames_at_least_8_points": 4004,
+    "training_coverage": {
+      "left_frames": 240,
+      "left_points": 63016,
+      "right_frames": 240,
+      "right_points": 47825
+    },
+    "spearman_median": 0.9605600957361267,
+    "affine_abs_rel_median": 0.025877884556934780,
+    "pass": true
+  },
+  "seed20261219_macro": {
+    "left_w025": {
+      "dense_score_clean": 0.28297,
+      "visible_boundary_abs_rel": 0.17400,
+      "occluded_boundary_abs_rel": 0.26504
+    },
+    "left_w050": {
+      "dense_score_clean": 0.27998,
+      "visible_boundary_abs_rel": 0.17119,
+      "occluded_boundary_abs_rel": 0.26149
+    },
+    "bilateral_w025_r025": {
+      "dense_score_clean": 0.28219,
+      "visible_boundary_abs_rel": 0.17319,
+      "occluded_boundary_abs_rel": 0.26413
+    },
+    "left_w075": {
+      "dense_score_clean": 0.27800,
+      "visible_boundary_abs_rel": 0.16934,
+      "occluded_boundary_abs_rel": 0.25899
+    },
+    "bilateral_w050_r025": {
+      "dense_score_clean": 0.27976,
+      "visible_boundary_abs_rel": 0.17092,
+      "occluded_boundary_abs_rel": 0.26122
+    }
+  },
+  "decision": "Exclude right hints from the final budget allocation; promote left w075."
+}

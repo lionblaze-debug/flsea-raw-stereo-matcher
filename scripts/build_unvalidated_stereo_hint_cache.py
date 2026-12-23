@@ -42,6 +42,10 @@ def parse_args() -> argparse.Namespace:
         choices=("all_candidates", "matched_validated"),
         default="all_candidates",
     )
+    parser.add_argument(
+        "--allow-missing-temporal-cache",
+        action="store_true",
+    )
     parser.add_argument("--workers", type=int, default=8)
     return parser.parse_args()
 
@@ -182,6 +186,7 @@ def build_one(
         float,
         int,
         str,
+        bool,
     ],
 ) -> dict:
     (
@@ -197,6 +202,7 @@ def build_one(
         ratio,
         max_points_per_frame,
         budget_mode,
+        allow_missing_temporal_cache,
     ) = task
     root = Path(root_text)
     temporal_root = Path(temporal_root_text)
@@ -207,39 +213,56 @@ def build_one(
     semidense_path = semidense_root / relative
     output_path = out_root / relative
 
-    if not cache_path.exists() or not semidense_path.exists():
+    if not semidense_path.exists():
         return {
             "target_image": target_image,
             "status": "missing_input",
         }
 
-    with np.load(cache_path) as cache_data:
-        validated_depth = np.asarray(
-            cache_data["track_depth_map"],
-            dtype=np.float32,
-        )
-        validated_weight = np.asarray(
-            cache_data["track_weight_map"],
-            dtype=np.float32,
-        )
-        payload = {
-            key: np.array(cache_data[key], copy=True)
-            for key in cache_data.files
-            if key
-            not in {
-                "pairs",
-                "track_depth_map",
-                "track_weight_map",
+    if cache_path.exists():
+        with np.load(cache_path) as cache_data:
+            validated_depth = np.asarray(
+                cache_data["track_depth_map"],
+                dtype=np.float32,
+            )
+            validated_weight = np.asarray(
+                cache_data["track_weight_map"],
+                dtype=np.float32,
+            )
+            payload = {
+                key: np.array(cache_data[key], copy=True)
+                for key in cache_data.files
+                if key
+                not in {
+                    "pairs",
+                    "track_depth_map",
+                    "track_weight_map",
+                }
             }
-        }
-    validated_count = valid_track_count(
-        validated_depth,
-        validated_weight,
-    )
-    if validated_count <= 0:
+        validated_count = valid_track_count(
+            validated_depth,
+            validated_weight,
+        )
+        if validated_count <= 0 and not allow_missing_temporal_cache:
+            return {
+                "target_image": target_image,
+                "status": "empty_validated_cache",
+            }
+    elif allow_missing_temporal_cache:
+        payload = {}
+        validated_count = 0
+    else:
         return {
             "target_image": target_image,
-            "status": "empty_validated_cache",
+            "status": "missing_input",
+        }
+    if (
+        budget_mode == "matched_validated"
+        and validated_count <= 0
+    ):
+        return {
+            "target_image": target_image,
+            "status": "missing_validated_budget",
         }
     calibration = load_flsea_calibration(
         root / "calibration" / "dive1_2025_recalc.yaml"
@@ -428,7 +451,10 @@ def main() -> int:
         if target_filter is not None and target_image not in target_filter:
             continue
         relative = Path(target_image).with_suffix(".npz")
-        if not (args.temporal_cache_root / relative).exists():
+        if (
+            not args.allow_missing_temporal_cache
+            and not (args.temporal_cache_root / relative).exists()
+        ):
             continue
         tasks.append(
             (
@@ -444,6 +470,7 @@ def main() -> int:
                 args.ratio,
                 args.max_points_per_frame,
                 args.budget_mode,
+                bool(args.allow_missing_temporal_cache),
             )
         )
     rows = []
